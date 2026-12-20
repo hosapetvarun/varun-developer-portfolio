@@ -7,7 +7,7 @@ import React, {
 import "./Intro.css";
 import "./IntroSignature.css";
 
-import { SIGNATURE } from "./signaturePaths";
+import { SIGNATURE } from "./SignaturePaths.js";
 
 /* ============================================
    CONFIGURATION
