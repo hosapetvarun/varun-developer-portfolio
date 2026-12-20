@@ -1,0 +1,156 @@
+/* ============================================
+   VARUN HOSAPET
+   SIDEBAR PLANET
+   SLATE BLUE THEME
+============================================ */
+
+/* ============================================
+   PLANET SHELL
+============================================ */
+
+.sidebar-planet-shell {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  min-height: 0;
+
+  overflow: hidden;
+
+  isolation: isolate;
+
+  /* Match global sidebar surface */
+  background-color: var(--surface, #172238);
+}
+
+/* ============================================
+   THREE.JS PLANET CONTAINER
+============================================ */
+
+.sidebar-planet {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  cursor: grab;
+
+  /*
+   * Transparent so the planet and particles
+   * remain visible over the sidebar color.
+   */
+  background: transparent;
+}
+
+.sidebar-planet:active {
+  cursor: grabbing;
+}
+
+/* ============================================
+   THREE.JS CANVAS
+============================================ */
+
+.sidebar-planet canvas {
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  touch-action: none;
+
+  outline: none;
+
+  /*
+   * Keep the canvas background transparent.
+   */
+  background: transparent;
+}
+
+/* ============================================
+   PLANET ERROR
+============================================ */
+
+.planet-error {
+  position: absolute;
+
+  top: 50%;
+  left: 20px;
+  right: 20px;
+
+  transform: translateY(-50%);
+
+  padding: 15px;
+
+  background: var(--surface, #172238);
+
+  border: 1px solid var(--line, #334155);
+  border-radius: 10px;
+
+  color: var(--muted, #94a3b8);
+
+  font-size: 12px;
+  text-align: center;
+
+  z-index: 5;
+}
+
+/* ============================================
+   DARK THEME
+============================================ */
+
+:root:not([data-theme="light"])
+.sidebar-planet-shell {
+  background-color: #172238;
+}
+
+:root:not([data-theme="light"])
+.planet-error {
+  background-color: #1e293b;
+
+  border-color: #334155;
+
+  color: #94a3b8;
+}
+
+/* ============================================
+   LIGHT THEME
+============================================ */
+
+:root[data-theme="light"]
+.sidebar-planet-shell {
+  background-color: var(--surface, #ffffff);
+}
+
+:root[data-theme="light"]
+.planet-error {
+  background-color: var(--surface, #ffffff);
+
+  border-color: var(--line, #cbd5e1);
+
+  color: var(--muted, #475569);
+}
+
+/* ============================================
+   MOBILE
+============================================ */
+
+@media (max-width: 800px) {
+  .sidebar-planet-shell {
+    display: none;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-planet {
+    cursor: default;
+  }
+}

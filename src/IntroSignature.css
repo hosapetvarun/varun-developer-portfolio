@@ -1,0 +1,101 @@
+/* ============================================
+   PEN-DRAWN SIGNATURE
+
+   Imported AFTER Intro.css, so it replaces the
+   old text signature. You can delete the old
+   .intro-signature / .intro-signature-text /
+   @keyframes intro-write rules and the
+   "Mrs Saint Delafield" @import from Intro.css.
+============================================ */
+
+.intro-signature {
+  margin: 6px 0 0;
+  padding: 0;
+
+  font-size: 0;
+  line-height: 0;
+}
+
+.intro-pen-button {
+  display: block;
+
+  margin: 0;
+  padding: 6px 12px;
+
+  border: 0;
+  background: transparent;
+
+  color: var(--intro-text, #c9c4c4);
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition: color 0.35s ease;
+}
+
+.intro-pen-button:hover {
+  color: #e0d6cb;
+}
+
+.intro-pen-button:focus-visible {
+  outline: 1px solid var(--intro-accent, #c9814f);
+  outline-offset: 6px;
+
+  border-radius: 4px;
+}
+
+.intro-pen-svg {
+  display: block;
+
+  width: clamp(250px, 26vw, 420px);
+  height: auto;
+
+  overflow: visible;
+}
+
+/* thin round-ended pen line, hidden until the pen reaches it */
+.intro-pen-svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  opacity: 0;
+}
+
+.intro-sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  margin: -1px;
+  padding: 0;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .intro-pen-svg {
+    width: min(78vw, 340px);
+  }
+}
+
+@media (max-width: 380px) {
+  .intro-pen-svg {
+    width: min(82vw, 300px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-pen-button {
+    transition: none;
+  }
+}

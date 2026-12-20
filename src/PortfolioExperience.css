@@ -1,0 +1,242 @@
+/* ============================================
+   GLOBAL SPOTLIGHT + PROJECT HOVER
+============================================ */
+
+/* GLOBAL SPOTLIGHT */
+
+.portfolio-stage {
+  --spotlight-x: 50vw;
+  --spotlight-y: 50vh;
+  --spotlight-size: 650px;
+}
+
+.portfolio-stage::after {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+
+  z-index: 50;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      var(--spotlight-size) circle
+      at var(--spotlight-x) var(--spotlight-y),
+      rgba(100, 160, 220, 0.15) 0%,
+      rgba(100, 160, 220, 0.07) 30%,
+      transparent 70%
+    );
+
+  opacity: 0;
+
+  transition: opacity 0.35s ease;
+}
+
+.portfolio-stage.pe-spotlight-active::after {
+  opacity: 1;
+}
+
+/* ============================================
+   PROJECT CARD TRANSFORMS
+============================================ */
+
+.vw-project-grid .vw-project-card,
+.projects-list .project {
+  position: relative;
+
+  transform-origin: center;
+  transform-style: preserve-3d;
+
+  backface-visibility: hidden;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.3s ease;
+}
+
+/* ACTIVE CARD */
+
+.vw-project-grid .vw-project-card.pe-card-active,
+.projects-list .project.pe-card-active {
+  z-index: 5;
+
+  border-color:
+    rgba(255, 255, 255, 0.16);
+
+  box-shadow:
+    0 30px 60px -20px
+    rgba(0, 0, 0, 0.7);
+}
+
+/* ============================================
+   PROJECT VISUAL
+============================================ */
+
+.vw-project-image,
+.project-visual {
+  position: relative;
+}
+
+/* ============================================
+   CYAN SCANNING LINE
+============================================ */
+
+.pe-scan {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  z-index: 5;
+
+  width: 2px;
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent,
+      #14d9c4 12%,
+      #14d9c4 88%,
+      transparent
+    );
+
+  box-shadow:
+    0 0 8px #14d9c4,
+    0 0 20px rgba(20, 217, 196, 0.3);
+
+  opacity: 0;
+
+  transition: opacity 0.2s ease;
+}
+
+/* ============================================
+   BOTTOM GLOW
+============================================ */
+
+.pe-card-glow {
+  position: absolute;
+
+  left: 12%;
+  right: 12%;
+
+  bottom: -14px;
+
+  height: 30px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      closest-side,
+      rgba(20, 217, 196, 0.25),
+      transparent
+    );
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition: opacity 0.3s ease;
+}
+
+/* ============================================
+   FLOATING URL
+============================================ */
+
+.pe-url-tip {
+  position: absolute;
+
+  top: -14px;
+  left: 50%;
+
+  z-index: 10;
+
+  transform: translateX(-50%);
+
+  max-width: 90%;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  padding: 6px 14px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.3);
+
+  border-radius: 999px;
+
+  background: #06090d;
+  color: #f1f5f9;
+
+  font-family:
+    "JetBrains Mono",
+    monospace;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition: opacity 0.2s ease;
+}
+
+/* ============================================
+   ACTIVATE ORIGINAL EFFECTS
+============================================ */
+
+.pe-card-active .pe-scan,
+.pe-card-active .pe-card-glow,
+.pe-card-active .pe-url-tip {
+  opacity: 1;
+}
+
+/* PROJECT LINKS */
+
+.vw-project-grid
+.pe-card-active
+.vw-project-links a,
+
+.projects-list
+.pe-card-active
+.project-footer a {
+  color: #c9814f;
+}
+
+/* ============================================
+   MOBILE
+============================================ */
+
+@media (hover: none), (pointer: coarse) {
+  .portfolio-stage::after,
+  .pe-scan,
+  .pe-card-glow,
+  .pe-url-tip {
+    display: none;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-stage::after,
+  .pe-scan,
+  .pe-card-glow,
+  .pe-url-tip {
+    display: none !important;
+  }
+}

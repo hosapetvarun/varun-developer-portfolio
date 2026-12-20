@@ -1,0 +1,519 @@
+/* ============================================
+   VARUN HOSAPET
+   PREMIUM PORTFOLIO INTERACTIONS
+
+   HERO + SELECTED PROJECTS
+
+   NO STRUCTURAL LAYOUT CHANGES
+============================================ */
+
+/* ============================================
+   DESIGN TOKENS
+============================================ */
+
+:root {
+  --fx-bg: #0f172a;
+  --fx-accent: #a3e635;
+  --fx-text: #f1f5f9;
+
+  --fx-ease:
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================
+   HERO INTRODUCTION
+============================================ */
+
+.hero {
+  background-color: var(--bg);
+
+  isolation: isolate;
+}
+
+/* ============================================
+   HERO EYEBROW ENTRANCE
+============================================ */
+
+.hero-eyebrow {
+  animation:
+    fx-hero-enter 0.9s
+    var(--fx-ease) both;
+}
+
+/* ============================================
+   HERO TITLE
+============================================ */
+
+.hero h1 {
+  transform-origin: left center;
+
+  animation:
+    fx-title-enter 1.15s
+    var(--fx-ease) 0.12s both;
+}
+
+.hero h1 em {
+  position: relative;
+
+  display: inline-block;
+
+  color: var(--accent);
+}
+
+/* ============================================
+   HERO DESCRIPTION
+============================================ */
+
+.hero-description {
+  animation:
+    fx-hero-enter 1s
+    var(--fx-ease) 0.3s both;
+}
+
+/* ============================================
+   HERO ACTIONS
+============================================ */
+
+.hero-actions {
+  animation:
+    fx-hero-enter 1s
+    var(--fx-ease) 0.45s both;
+}
+
+/* ============================================
+   HERO META
+============================================ */
+
+.hero-meta {
+  animation:
+    fx-hero-enter 1s
+    var(--fx-ease) 0.55s both;
+}
+
+/* ============================================
+   HERO ENTRANCE ANIMATIONS
+============================================ */
+
+@keyframes fx-hero-enter {
+  from {
+    opacity: 0;
+
+    transform: translate3d(
+      0,
+      24px,
+      0
+    );
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translate3d(
+      0,
+      0,
+      0
+    );
+  }
+}
+
+@keyframes fx-title-enter {
+  from {
+    opacity: 0;
+
+    transform:
+      translate3d(0, 45px, 0)
+      scale(0.97);
+
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translate3d(0, 0, 0)
+      scale(1);
+
+    filter: blur(0);
+  }
+}
+
+/* ============================================
+   HERO BUTTON INTERACTIONS
+============================================ */
+
+.hero-actions .button {
+  position: relative;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.45s var(--fx-ease),
+    box-shadow 0.45s var(--fx-ease),
+    background-color 0.3s ease;
+}
+
+.hero-actions .button:hover {
+  transform: translateY(-4px);
+}
+
+.hero-actions .button.primary:hover {
+  box-shadow:
+    0 12px 35px
+    rgba(163, 230, 53, 0.16);
+}
+
+/* ============================================
+   SELECTED PROJECTS
+============================================ */
+
+.vw-projects-section {
+  background-color: var(--bg, #0f172a);
+}
+
+.vw-showcase {
+  background-color: var(--bg, #0f172a);
+}
+
+/* ============================================
+   PROJECT GRID
+============================================ */
+
+.vw-project-grid {
+  isolation: isolate;
+}
+
+/* ============================================
+   PROJECT CARD INTERACTION
+============================================ */
+
+.vw-project-grid .vw-project-card {
+  position: relative;
+
+  transform: translateZ(0);
+
+  transition:
+    opacity 0.5s var(--fx-ease),
+    transform 0.55s var(--fx-ease);
+}
+
+/* ============================================
+   FOCUS ON HOVERED PROJECT
+============================================ */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .vw-project-grid:hover
+  .vw-project-card:not(:hover) {
+    opacity: 0.58;
+
+    transform: scale(0.985);
+  }
+
+  .vw-project-grid
+  .vw-project-card:hover {
+    opacity: 1;
+
+    transform: translateY(-6px);
+
+    z-index: 3;
+  }
+
+}
+
+/* ============================================
+   PROJECT IMAGE CONTAINER
+============================================ */
+
+.vw-project-image {
+  position: relative;
+
+  isolation: isolate;
+
+  overflow: hidden;
+
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.5s var(--fx-ease);
+}
+
+/* ============================================
+   PROJECT IMAGE ZOOM
+============================================ */
+
+.vw-project-image img {
+  transform: translateZ(0) scale(1);
+
+  transition:
+    transform 0.75s var(--fx-ease),
+    filter 0.65s var(--fx-ease);
+}
+
+.vw-project-card:hover
+.vw-project-image img {
+  transform: scale(1.075);
+}
+
+/* ============================================
+   SUBTLE PROJECT IMAGE OVERLAY
+============================================ */
+
+.vw-project-image::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 2;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(15, 23, 42, 0.32),
+      transparent 55%
+    );
+
+  opacity: 0;
+
+  transition:
+    opacity 0.5s ease;
+}
+
+.vw-project-card:hover
+.vw-project-image::after {
+  opacity: 1;
+}
+
+/* ============================================
+   HOVER BORDER
+============================================ */
+
+.vw-project-card:hover
+.vw-project-image {
+  border-color:
+    rgba(163, 230, 53, 0.5);
+
+  box-shadow:
+    0 18px 45px
+    rgba(0, 0, 0, 0.2),
+    0 0 0 1px
+    rgba(163, 230, 53, 0.12);
+}
+
+/* ============================================
+   PROJECT NUMBER
+============================================ */
+
+.vw-project-number {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    transform 0.4s var(--fx-ease);
+}
+
+.vw-project-card:hover
+.vw-project-number {
+  background: var(--accent);
+
+  color: var(--accent-text);
+
+  transform: translateY(3px);
+}
+
+/* ============================================
+   PROJECT TITLE
+============================================ */
+
+.vw-project-details h3 {
+  transition:
+    color 0.3s ease,
+    transform 0.45s var(--fx-ease);
+}
+
+.vw-project-card:hover
+.vw-project-details h3 {
+  color: var(--accent);
+
+  transform: translateX(4px);
+}
+
+/* ============================================
+   PROJECT CATEGORY
+============================================ */
+
+.vw-project-topline {
+  transition:
+    opacity 0.35s ease;
+}
+
+.vw-project-card:hover
+.vw-project-topline {
+  opacity: 1;
+}
+
+/* ============================================
+   TECHNOLOGY TAGS
+============================================ */
+
+.vw-technologies span {
+  transition:
+    transform 0.35s var(--fx-ease),
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.vw-project-card:hover
+.vw-technologies span {
+  border-color:
+    rgba(163, 230, 53, 0.22);
+}
+
+.vw-technologies span:hover {
+  transform: translateY(-2px);
+
+  border-color: var(--accent);
+}
+
+/* ============================================
+   ANIMATED PROJECT LINKS
+============================================ */
+
+.vw-project-links a {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  transition:
+    transform 0.35s var(--fx-ease),
+    color 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.vw-project-links a:hover {
+  transform:
+    translate3d(4px, -2px, 0);
+
+  color: var(--accent);
+
+  opacity: 1;
+}
+
+/* ============================================
+   PROJECT LINK FOCUS
+============================================ */
+
+.vw-project-links a:focus-visible {
+  outline: 2px solid var(--accent);
+
+  outline-offset: 5px;
+}
+
+/* ============================================
+   PROJECT CARD KEYBOARD FOCUS
+============================================ */
+
+.vw-project-card:focus-within {
+  opacity: 1;
+
+  z-index: 4;
+}
+
+.vw-project-card:focus-within
+.vw-project-image {
+  border-color: var(--accent);
+}
+
+/* ============================================
+   KEEP THE HELIX UNCHANGED
+============================================ */
+
+.vw-ribbon-view,
+.vw-ribbon-scene,
+.vw-ribbon-group,
+.vw-ribbon-screw,
+.vw-ribbon-slice {
+  /* Existing 3D geometry and scroll logic remain intact. */
+}
+
+/* ============================================
+   DO NOT APPLY HOVER EFFECTS
+   TO THE SIX LANDING PREVIEW CARDS
+============================================ */
+
+.vw-landing-grid .vw-preview-card {
+  transition: none;
+}
+
+/* ============================================
+   TOUCH DEVICES
+============================================ */
+
+@media (hover: none), (pointer: coarse) {
+
+  .vw-project-grid
+  .vw-project-card {
+    opacity: 1;
+  }
+
+  .vw-project-grid
+  .vw-project-card:hover {
+    transform: none;
+  }
+
+  .vw-project-image img {
+    transform: none;
+  }
+
+  .vw-project-card:hover
+  .vw-project-image img {
+    transform: none;
+  }
+
+}
+
+/* ============================================
+   REDUCED MOTION
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-eyebrow,
+  .hero h1,
+  .hero-description,
+  .hero-actions,
+  .hero-meta {
+    animation: none !important;
+
+    opacity: 1;
+
+    transform: none;
+
+    filter: none;
+  }
+
+  .vw-project-grid .vw-project-card,
+  .vw-project-image,
+  .vw-project-image img,
+  .vw-project-image::after,
+  .vw-project-number,
+  .vw-project-details h3,
+  .vw-technologies span,
+  .vw-project-links a {
+    animation: none !important;
+
+    transition: none !important;
+  }
+
+  .vw-project-grid:hover
+  .vw-project-card {
+    opacity: 1;
+
+    transform: none;
+  }
+
+}

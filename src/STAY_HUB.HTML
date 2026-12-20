@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>STAY HUB | Find Your Next Stay</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --primary: #ef476f;
+      --primary-dark: #db3159;
+      --ink: #202326;
+      --muted: #717579;
+      --line: #e8e8e8;
+      --surface: #ffffff;
+      --background: #faf9f7;
+      --soft: #f5f5f4;
+      --radius: 16px;
+      --shadow: 0 15px 45px rgba(0,0,0,.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font-family: "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #ff9eae;
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(100% - 80px, 1320px);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      min-height: 83px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      background: var(--primary);
+      color: white;
+      border-radius: 13px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -.08em;
+    }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -.07em;
+    }
+
+    .logo-text span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      color: #555;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .host-button,
+    .profile-button {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 100px;
+      padding: 11px 17px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .host-button:hover,
+    .profile-button:hover {
+      background: var(--soft);
+    }
+
+    .profile-button {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 16px;
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      min-height: 460px;
+      margin: 30px auto 0;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-radius: 25px;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(11,21,25,.91) 0%,
+          rgba(11,21,25,.72) 43%,
+          rgba(11,21,25,.1) 100%
+        ),
+        url("https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1600&q=80");
+
+      background-position: center;
+      background-size: cover;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 60px;
+      max-width: 690px;
+      color: white;
+    }
+
+    .hero-label {
+      display: inline-block;
+      padding: 9px 15px;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 100px;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .11em;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 4.8vw, 67px);
+      line-height: 1.08;
+      letter-spacing: -.065em;
+      margin: 25px 0 18px;
+    }
+
+    .hero h1 span {
+      color: #ffb2c2;
+    }
+
+    .hero p {
+      max-width: 470px;
+      color: #e8e8e8;
+      font-size: 15px;
+      line-height: 1.85;
+      margin-bottom: 25px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 22px;
+      border-radius: 100px;
+      background: white;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      transition: transform .25s;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-3px);
+    }
+
+    /* SEARCH */
+
+    .search-container {
+      position: relative;
+      z-index: 5;
+      margin-top: -35px;
+    }
+
+    .search-bar {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr .8fr auto;
+      align-items: center;
+      background: white;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 12px;
+    }
+
+    .search-field {
+      min-width: 0;
+      padding: 7px 20px;
+      border-right: 1px solid var(--line);
+    }
+
+    .search-field label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .search-field input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .search-field input::placeholder {
+      color: #999;
+    }
+
+    .search-field:last-of-type {
+      border: 0;
+    }
+
+    .search-button {
+      height: 53px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 13px;
+      color: white;
+      background: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+      transition: background .2s;
+    }
+
+    .search-button:hover {
+      background: var(--primary-dark);
+    }
+
+    /* CATEGORY NAV */
+
+    .categories {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 37px 0 14px;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: 12px 18px;
+      background: white;
+      color: #62666a;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all .2s;
+    }
+
+    .category span {
+      font-size: 17px;
+    }
+
+    .category:hover,
+    .category.active {
+      color: white;
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* LISTINGS */
+
+    .listings-section {
+      padding: 35px 0 85px;
+    }
+
+    .section-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .section-eyebrow {
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .section-top h2 {
+      margin: 10px 0;
+      font-size: clamp(25px, 3vw, 38px);
+      letter-spacing: -.055em;
+    }
+
+    .section-top p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .sort-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #777;
+      font-size: 12px;
+    }
+
+    .sort-area select {
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--ink);
+    }
+
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .property-card {
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      background: white;
+      border: 1px solid #ececec;
+      transition:
+        transform .25s,
+        box-shadow .25s;
+    }
+
+    .property-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 35px rgba(0,0,0,.09);
+    }
+
+    .property-image {
+      position: relative;
+      aspect-ratio: 1.13;
+      overflow: hidden;
+      background: #e9e3dc;
+      cursor: pointer;
+    }
+
+    .property-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .property-card:hover .property-image img {
+      transform: scale(1.07);
+    }
+
+    .favorite-button {
+      position: absolute;
+      z-index: 3;
+      right: 12px;
+      top: 12px;
+
+      display: grid;
+      place-items: center;
+
+      width: 35px;
+      height: 35px;
+
+      border: 0;
+      border-radius: 50%;
+
+      background: rgba(255,255,255,.94);
+      color: #777;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .favorite-button.saved {
+      color: var(--primary);
+    }
+
+    .property-badge {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      padding: 8px 11px;
+      border-radius: 100px;
+      background: white;
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .property-info {
+      padding: 17px;
+    }
+
+    .property-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .property-heading h3 {
+      font-size: 14px;
+      letter-spacing: -.03em;
+      margin: 0;
+    }
+
+    .rating {
+      flex: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .rating span {
+      color: #f6ac34;
+    }
+
+    .location-text {
+      margin: 8px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .property-details {
+      color: #878787;
+      font-size: 11px;
+      margin: 11px 0 15px;
+    }
+
+    .property-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .price {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .price small {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .view-button {
+      border: 0;
+      background: var(--soft);
+      padding: 10px 12px;
+      border-radius: 9px;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .view-button:hover {
+      background: #ffe6ec;
+      color: var(--primary-dark);
+    }
+
+    .empty-state {
+      display: none;
+      padding: 80px 20px;
+      background: white;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .empty-state h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .empty-state p {
+      color: var(--muted);
+    }
+
+    /* PROMOTIONAL BANNER */
+
+    .promo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      border-radius: 22px;
+      padding: 50px;
+      margin-bottom: 80px;
+      color: white;
+      background: #253a32;
+    }
+
+    .promo h2 {
+      margin: 0 0 13px;
+      font-size: 34px;
+      letter-spacing: -.06em;
+    }
+
+    .promo p {
+      max-width: 540px;
+      font-size: 13px;
+      color: #c7d5ce;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .promo button {
+      min-width: 160px;
+      padding: 15px 25px;
+      border: 0;
+      border-radius: 100px;
+      background: white;
+      color: #253a32;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      background: white;
+      border-top: 1px solid var(--line);
+      padding: 45px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 45px;
+    }
+
+    .footer-logo {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -.08em;
+    }
+
+    .footer-logo span {
+      color: var(--primary);
+    }
+
+    .footer-description {
+      max-width: 260px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 12px;
+      margin-top: 15px;
+    }
+
+    .footer h4 {
+      font-size: 13px;
+      margin: 4px 0 20px;
+    }
+
+    .footer a,
+    .footer-link {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 13px;
+    }
+
+    .footer a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* MODAL */
+
+    .modal-overlay {
+      position: fixed;
+      z-index: 100;
+
+      inset: 0;
+
+      display: none;
+      justify-content: center;
+      align-items: center;
+
+      padding: 20px;
+
+      background: rgba(0,0,0,.65);
+      backdrop-filter: blur(7px);
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      position: relative;
+
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+
+      width: min(100%, 900px);
+      max-height: 90vh;
+
+      overflow: auto;
+
+      background: white;
+      border-radius: 22px;
+      box-shadow: 0 35px 100px rgba(0,0,0,.2);
+    }
+
+    .modal-photo {
+      min-height: 500px;
+      position: relative;
+      background: #ddd;
+    }
+
+    .modal-photo img {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      object-fit: cover;
+    }
+
+    .modal-content {
+      padding: 33px;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+
+      border: 0;
+      background: white;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+
+      font-size: 20px;
+      box-shadow: 0 4px 20px #0002;
+    }
+
+    .modal-location {
+      display: block;
+      font-size: 11px;
+      color: var(--primary);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .modal-content h2 {
+      margin: 10px 0;
+      font-size: 29px;
+      letter-spacing: -.055em;
+    }
+
+    .modal-content p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 21px 0;
+    }
+
+    .amenities span {
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--soft);
+      font-size: 11px;
+    }
+
+    .booking-form {
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 18px;
+    }
+
+    .booking-form h3 {
+      margin: 0 0 15px;
+      font-size: 17px;
+    }
+
+    .booking-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .booking-fields label {
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .booking-fields input,
+    .booking-fields select {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      margin-top: 7px;
+      padding: 11px 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      font-size: 12px;
+    }
+
+    .booking-total {
+      display: flex;
+      justify-content: space-between;
+      padding: 17px 0;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .reserve-button {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--primary);
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .reserve-button:hover {
+      background: var(--primary-dark);
+    }
+
+    .demo-note {
+      text-align: center;
+      font-size: 10px !important;
+      margin: 12px 0 0;
+    }
+
+    /* TOAST */
+
+    .toast {
+      position: fixed;
+      z-index: 200;
+      bottom: 30px;
+      left: 50%;
+      transform: translate(-50%, 30px);
+      opacity: 0;
+      pointer-events: none;
+
+      background: var(--ink);
+      color: white;
+
+      padding: 15px 22px;
+      border-radius: 100px;
+
+      font-size: 12px;
+      font-weight: 600;
+
+      box-shadow: var(--shadow);
+
+      transition:
+        opacity .25s,
+        transform .25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1200px) {
+      .property-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        width: min(100% - 40px, 1320px);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .search-bar {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .search-field {
+        border: 0;
+        padding: 12px;
+      }
+
+      .search-button {
+        grid-column: 1 / -1;
+      }
+
+      .property-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: calc(100% - 30px);
+      }
+
+      .header-inner {
+        min-height: 70px;
+      }
+
+      .logo-text {
+        font-size: 17px;
+      }
+
+      .host-button {
+        display: none;
+      }
+
+      .hero {
+        min-height: 410px;
+        margin-top: 15px;
+      }
+
+      .hero-content {
+        padding: 30px;
+      }
+
+      .hero h1 {
+        font-size: 39px;
+      }
+
+      .search-container {
+        margin-top: 18px;
+      }
+
+      .search-bar {
+        border-radius: 16px;
+      }
+
+      .property-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .property-image {
+        aspect-ratio: 1.3;
+      }
+
+      .promo {
+        padding: 35px 25px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .promo h2 {
+        font-size: 27px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .modal {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-photo {
+        min-height: 240px;
+      }
+
+      .modal-content {
+        padding: 25px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="header">
+    <div class="container header-inner">
+
+      <a href="#" class="logo" aria-label="STAY HUB home">
+        <span class="logo-mark">S.</span>
+        <span class="logo-text">STAY <span>HUB</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#stays">Explore stays</a>
+        <a href="#about">Why STAY HUB?</a>
+        <a href="#footer">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="host-button" id="hostButton">
+          Become a host
+        </button>
+
+        <button
+          class="profile-button"
+          id="profileButton"
+          aria-label="Demo account"
+        >
+          ☰ <span>●</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="container hero">
+
+      <div class="hero-content">
+        <span class="hero-label">
+          FIND YOUR KIND OF PLACE
+        </span>
+
+        <h1>
+          Somewhere new.<br>
+          <span>Somewhere yours.</span>
+        </h1>
+
+        <p>
+          From peaceful mountain cabins to beautiful beach villas,
+          discover exceptional stays for your next adventure.
+        </p>
+
+        <a href="#stays" class="hero-cta">
+          Explore stays <span>→</span>
+        </a>
+      </div>
+
+    </section>
+
+    <!-- SEARCH -->
+
+    <section class="container search-container">
+
+      <form class="search-bar" id="searchForm">
+
+        <div class="search-field">
+          <label for="destination">Where</label>
+
+          <input
+            id="destination"
+            type="text"
+            placeholder="Search destinations"
+          >
+        </div>
+
+        <div class="search-field">
+          <label for="checkin">Check in</label>
+
+          <input id="checkin" type="date">
+        </div>
+
+        <div class="search-field">
+          <label for="checkout">Check out</label>
+
+          <input id="checkout" type="date">
+        </div>
+
+        <div class="search-field">
+          <label for="guests">Guests</label>
+
+          <input
+            id="guests"
+            type="number"
+            min="1"
+            max="16"
+            value="2"
+          >
+        </div>
+
+        <button class="search-button" type="submit">
+          🔍 Search
+        </button>
+
+      </form>
+
+    </section>
+
+    <!-- CATEGORIES -->
+
+    <div class="container">
+      <div class="categories" id="categories">
+
+        <button class="category active" data-category="All">
+          <span>✨</span> All stays
+        </button>
+
+        <button class="category" data-category="Cabin">
+          <span>🏕️</span> Cabins
+        </button>
+
+        <button class="category" data-category="Beach">
+          <span>🏖️</span> Beachfront
+        </button>
+
+        <button class="category" data-category="Villa">
+          <span>🏡</span> Villas
+        </button>
+
+        <button class="category" data-category="City">
+          <span>🌆</span> City stays
+        </button>
+
+        <button class="category" data-category="Nature">
+          <span>🌿</span> Nature
+        </button>
+
+        <button class="category" data-category="Favorites">
+          <span>❤️</span> Saved
+        </button>
+
+      </div>
+    </div>
+
+    <!-- LISTINGS -->
+
+    <section class="container listings-section" id="stays">
+
+      <div class="section-top">
+
+        <div>
+          <span class="section-eyebrow">
+            CURATED PLACES
+          </span>
+
+          <h2>Discover your perfect escape.</h2>
+
+          <p id="resultCount">
+            Explore our handpicked demo stays.
+          </p>
+        </div>
+
+        <div class="sort-area">
+          <label for="sortSelect">Sort by</label>
+
+          <select id="sortSelect">
+            <option value="recommended">Recommended</option>
+            <option value="low">Price: Low to high</option>
+            <option value="high">Price: High to low</option>
+            <option value="rating">Highest rated</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="property-grid" id="propertyGrid"></div>
+
+      <div class="empty-state" id="emptyState">
+        <h3>No stays found</h3>
+
+        <p>
+          Try another destination or category.
+        </p>
+
+        <button class="view-button" id="resetFilters">
+          Clear filters
+        </button>
+      </div>
+
+    </section>
+
+    <!-- PROMOTIONAL SECTION -->
+
+    <section class="container" id="about">
+
+      <div class="promo">
+        <div>
+          <h2>Every great journey starts somewhere.</h2>
+
+          <p>
+            Find spaces that inspire you to slow down, explore more,
+            and make unforgettable memories. STAY HUB makes
+            finding your next getaway feel effortless.
+          </p>
+        </div>
+
+        <button id="promoButton">
+          Start exploring →
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer" id="footer">
+
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div>
+          <div class="footer-logo">
+            STAY <span>HUB.</span>
+          </div>
+
+          <p class="footer-description">
+            Discover beautiful places, explore new destinations,
+            and find your next memorable stay.
+          </p>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <a href="#stays">All stays</a>
+          <a href="#categories">Categories</a>
+          <a href="#about">Why STAY HUB</a>
+        </div>
+
+        <div>
+          <h4>Support</h4>
+          <span class="footer-link">Help center (demo)</span>
+          <span class="footer-link">Safety information (demo)</span>
+          <span class="footer-link">Cancellation policy (demo)</span>
+        </div>
+
+        <div>
+          <h4>Project</h4>
+          <span class="footer-link">Frontend prototype</span>
+          <span class="footer-link">HTML, CSS, JavaScript</span>
+          <span class="footer-link">Created by Varun Hosapet</span>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 STAY HUB. Portfolio demonstration.</span>
+
+        <span>
+          Designed &amp; developed by Varun Hosapet
+        </span>
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- PROPERTY MODAL -->
+
+  <div
+    class="modal-overlay"
+    id="modalOverlay"
+    role="presentation"
+  >
+
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+
+      <button
+        class="close-modal"
+        id="closeModal"
+        aria-label="Close property details"
+      >
+        ×
+      </button>
+
+      <div class="modal-photo">
+        <img id="modalImage" src="" alt="">
+      </div>
+
+      <div class="modal-content">
+
+        <span class="modal-location" id="modalLocation"></span>
+
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalDescription"></p>
+
+        <div class="amenities" id="modalAmenities"></div>
+
+        <form class="booking-form" id="bookingForm">
+
+          <h3 id="modalPrice"></h3>
+
+          <div class="booking-fields">
+
+            <label>
+              Check in
+              <input type="date" id="bookingCheckin" required>
+            </label>
+
+            <label>
+              Check out
+              <input type="date" id="bookingCheckout" required>
+            </label>
+
+            <label>
+              Guests
+              <select id="bookingGuests">
+                <option value="1">1 guest</option>
+                <option value="2">2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="5">5 guests</option>
+                <option value="6">6 guests</option>
+              </select>
+            </label>
+
+          </div>
+
+          <div class="booking-total">
+            <span id="nightCount">Select your dates</span>
+
+            <strong id="bookingTotal">₹0</strong>
+          </div>
+
+          <button type="submit" class="reserve-button">
+            Request reservation
+          </button>
+
+          <p class="demo-note">
+            Prototype only. No payment or actual reservation.
+          </p>
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <script>
+    "use strict";
+
+    /*
+      STAY HUB FRONTEND PROTOTYPE
+
+      All properties, prices and ratings are illustrative.
+      No booking backend or payment processing is connected.
+    */
+
+    const properties = [
+      {
+        id: 1,
+        title: "The Coastal Hideaway",
+        location: "Goa, India",
+        category: "Beach",
+        price: 8500,
+        rating: 4.94,
+        guests: 4,
+        beds: 2,
+        badge: "Guest favorite",
+        image:
+          "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=85",
+        description:
+          "Unwind in a beautiful coastal retreat surrounded by tropical greenery. Enjoy spacious rooms, a private pool and peaceful evenings.",
+        amenities: [
+          "🏊 Pool",
+          "📶 Wi-Fi",
+          "❄️ Air conditioning",
+          "🚗 Parking"
+        ]
+      },
+      {
+        id: 2,
+        title: "The Mountain Escape",
+        location: "Manali, India",
+        category: "Cabin",
+        price: 6200,
+        rating: 4.89,
+        guests: 3,
+        beds: 2,
+        badge: "Popular",
+        image:
+          "https://static.vecteezy.com/system/resources/previews/065/340/089/large_2x/modern-mountain-cabin-home-exterior-design-stunning-view-of-snow-capped-peaks-free-photo.jpeg",
+        description:
+          "A cozy mountain cabin designed for relaxed mornings, scenic views and unforgettable moments close to nature.",
+        amenities: [
+          "🏔️ Mountain view",
+          "📶 Wi-Fi",
+          "🔥 Fireplace",
+          "🚗 Parking"
+        ]
+      },
+      {
+        id: 3,
+        title: "Serene Pool Villa",
+        location: "Bali, Indonesia",
+        category: "Villa",
+        price: 12400,
+        rating: 4.97,
+        guests: 6,
+        beds: 3,
+        badge: "Superb stay",
+        image:
+          "https://images.unsplash.com/photo-1571635685743-db0db8e31d9a?w=1200&q=85",
+        description:
+          "A private tropical villa featuring an inviting swimming pool, lush gardens and beautifully designed living spaces.",
+        amenities: [
+          "🏊 Private pool",
+          "🌴 Garden",
+          "📶 Wi-Fi",
+          "🍳 Kitchen"
+        ]
+      },
+      {
+        id: 4,
+        title: "The Urban Nest",
+        location: "Bengaluru, India",
+        category: "City",
+        price: 4300,
+        rating: 4.81,
+        guests: 2,
+        beds: 1,
+        badge: "",
+        image:
+          "https://images.unsplash.com/photo-1665249934445-1de680641f50?w=1200&q=85",
+        description:
+          "A thoughtfully designed apartment offering a comfortable, stylish space for exploring the city or working remotely.",
+        amenities: [
+          "📶 Wi-Fi",
+          "💻 Workspace",
+          "🍳 Kitchen",
+          "❄️ Air conditioning"
+        ]
+      },
+      {
+        id: 5,
+        title: "Woodland Retreat",
+        location: "Coorg, India",
+        category: "Nature",
+        price: 7200,
+        rating: 4.92,
+        guests: 4,
+        beds: 2,
+        badge: "Guest favorite",
+        image:
+          "https://images.unsplash.com/photo-1737712374390-e63ec8b56da9?w=1200&q=85",
+        description:
+          "A warm and peaceful hideaway surrounded by natural beauty. Perfect for quiet weekends and escaping busy city life.",
+        amenities: [
+          "🌿 Nature view",
+          "🔥 Cozy interiors",
+          "📶 Wi-Fi",
+          "☕ Breakfast area"
+        ]
+      },
+      {
+        id: 6,
+        title: "The Garden Residence",
+        location: "Mysore, India",
+        category: "Villa",
+        price: 5600,
+        rating: 4.86,
+        guests: 5,
+        beds: 3,
+        badge: "",
+        image:
+          "https://images.unsplash.com/photo-1734470795253-927d9c1ef9a8?w=1200&q=85",
+        description:
+          "Experience a comfortable home away from home with inviting interiors and a relaxed residential atmosphere.",
+        amenities: [
+          "🌿 Garden",
+          "🍳 Kitchen",
+          "📶 Wi-Fi",
+          "🚗 Parking"
+        ]
+      },
+      {
+        id: 7,
+        title: "Sunset Pool House",
+        location: "Phuket, Thailand",
+        category: "Beach",
+        price: 15800,
+        rating: 4.98,
+        guests: 6,
+        beds: 3,
+        badge: "Luxury",
+        image:
+          "https://images.unsplash.com/photo-1760681556160-59d74d81a2e6?w=1200&q=85",
+        description:
+          "A spectacular getaway with an inviting pool, beautiful outdoor spaces and an atmosphere designed for relaxation.",
+        amenities: [
+          "🏊 Pool",
+          "🌅 Sunset views",
+          "❄️ Air conditioning",
+          "📶 Wi-Fi"
+        ]
+      },
+      {
+        id: 8,
+        title: "Mountain Glass Cabin",
+        location: "Shimla, India",
+        category: "Cabin",
+        price: 7800,
+        rating: 4.91,
+        guests: 4,
+        beds: 2,
+        badge: "Popular",
+        image:
+          "https://static.vecteezy.com/system/resources/previews/070/145/699/large_2x/modern-mountain-cabin-at-sunset-in-snowy-landscape-free-photo.jpg",
+        description:
+          "Enjoy spectacular mountain scenery from a comfortable modern cabin, perfect for a relaxing getaway.",
+        amenities: [
+          "🏔️ Mountain view",
+          "🔥 Fireplace",
+          "📶 Wi-Fi",
+          "☕ Coffee station"
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("propertyGrid");
+    const categories = document.getElementById("categories");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+
+    const modalOverlay = document.getElementById("modalOverlay");
+    const bookingForm = document.getElementById("bookingForm");
+
+    const saved = new Set();
+
+    let activeCategory = "All";
+    let searchText = "";
+    let searchGuests = 1;
+    let selectedProperty = null;
+    let lastFocusedElement = null;
+    let toastTimer = null;
+
+    const currency = value =>
+      new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 0
+      }).format(value);
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[char];
+      });
+    }
+
+    /* LISTINGS */
+
+    function renderProperties() {
+      const sort = document.getElementById("sortSelect").value;
+
+      let filtered = properties.filter(property => {
+        const matchesCategory =
+          activeCategory === "All" ||
+          (
+            activeCategory === "Favorites"
+              ? saved.has(property.id)
+              : property.category === activeCategory
+          );
+
+        const matchesLocation =
+          `${property.location} ${property.title}`
+            .toLowerCase()
+            .includes(searchText.toLowerCase());
+
+        const matchesGuests =
+          property.guests >= searchGuests;
+
+        return (
+          matchesCategory &&
+          matchesLocation &&
+          matchesGuests
+        );
+      });
+
+      if (sort === "low") {
+        filtered.sort((a, b) => a.price - b.price);
+      }
+
+      if (sort === "high") {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+
+      if (sort === "rating") {
+        filtered.sort((a, b) => b.rating - a.rating);
+      }
+
+      resultCount.textContent =
+        `${filtered.length} demo stay${filtered.length === 1 ? "" : "s"} available`;
+
+      emptyState.style.display =
+        filtered.length ? "none" : "block";
+
+      grid.innerHTML = filtered.map(property => `
+        <article class="property-card">
+
+          <div
+            class="property-image"
+            data-open="${property.id}"
+            aria-label="View ${escapeHTML(property.title)}"
+          >
+            <img
+              src="${property.image}"
+              alt="${escapeHTML(property.title)}"
+              loading="lazy"
+              onerror="this.style.opacity='.15'"
+            >
+
+            ${property.badge ? `
+              <span class="property-badge">
+                ${escapeHTML(property.badge)}
+              </span>
+            ` : ""}
+
+            <button
+              class="favorite-button ${saved.has(property.id) ? "saved" : ""}"
+              data-favorite="${property.id}"
+              aria-label="${saved.has(property.id) ? "Remove from" : "Add to"} favorites"
+              aria-pressed="${saved.has(property.id)}"
+              title="Save stay"
+            >
+              ${saved.has(property.id) ? "♥" : "♡"}
+            </button>
+          </div>
+
+          <div class="property-info">
+
+            <div class="property-heading">
+              <h3>${escapeHTML(property.title)}</h3>
+
+              <div class="rating">
+                <span>★</span> ${property.rating}
+              </div>
+            </div>
+
+            <p class="location-text">
+              ${escapeHTML(property.location)}
+            </p>
+
+            <div class="property-details">
+              ${property.guests} guests ·
+              ${property.beds} bedrooms ·
+              Entire place
+            </div>
+
+            <div class="property-bottom">
+
+              <div class="price">
+                ${currency(property.price)}
+                <small>/ night</small>
+              </div>
+
+              <button
+                class="view-button"
+                data-open="${property.id}"
+              >
+                View stay →
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+      `).join("");
+    }
+
+    /* CATEGORIES */
+
+    categories.addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+
+      if (!button) return;
+
+      activeCategory = button.dataset.category;
+
+      document.querySelectorAll(".category").forEach(item => {
+        item.classList.toggle(
+          "active",
+          item === button
+        );
+      });
+
+      renderProperties();
+    });
+
+    /* FAVORITES AND DETAIL BUTTONS */
+
+    grid.addEventListener("click", event => {
+      const favorite = event.target.closest("[data-favorite]");
+
+      if (favorite) {
+        const id = Number(favorite.dataset.favorite);
+
+        if (saved.has(id)) {
+          saved.delete(id);
+          showToast("Removed from saved stays");
+        } else {
+          saved.add(id);
+          showToast("Added to saved stays");
+        }
+
+        renderProperties();
+        return;
+      }
+
+      const openButton = event.target.closest("[data-open]");
+
+      if (openButton) {
+        openProperty(Number(openButton.dataset.open));
+      }
+    });
+
+    /* SEARCH */
+
+    document.getElementById("searchForm")
+      .addEventListener("submit", event => {
+        event.preventDefault();
+
+        const checkin = document.getElementById("checkin").value;
+        const checkout = document.getElementById("checkout").value;
+
+        if (checkin && checkout && checkout <= checkin) {
+          showToast("Check-out must be after check-in");
+          return;
+        }
+
+        searchText =
+          document.getElementById("destination").value.trim();
+
+        searchGuests = Math.max(
+          1,
+          Math.min(
+            16,
+            Number(document.getElementById("guests").value) || 1
+          )
+        );
+
+        document.getElementById("guests").value = searchGuests;
+
+        renderProperties();
+
+        document.getElementById("stays")
+          .scrollIntoView({ behavior: "smooth" });
+      });
+
+    document.getElementById("sortSelect")
+      .addEventListener("change", renderProperties);
+
+    document.getElementById("resetFilters")
+      .addEventListener("click", clearFilters);
+
+    function clearFilters() {
+      activeCategory = "All";
+      searchText = "";
+      searchGuests = 1;
+
+      document.getElementById("destination").value = "";
+      document.getElementById("guests").value = 2;
+
+      document.querySelectorAll(".category")
+        .forEach(button => {
+          button.classList.toggle(
+            "active",
+            button.dataset.category === "All"
+          );
+        });
+
+      renderProperties();
+    }
+
+    /* PROPERTY DETAILS */
+
+    function openProperty(id) {
+      const property = properties.find(item => item.id === id);
+
+      if (!property) return;
+
+      selectedProperty = property;
+      lastFocusedElement = document.activeElement;
+
+      document.getElementById("modalImage").src =
+        property.image;
+
+      document.getElementById("modalImage").alt =
+        property.title;
+
+      document.getElementById("modalTitle").textContent =
+        property.title;
+
+      document.getElementById("modalLocation").textContent =
+        property.location;
+
+      document.getElementById("modalDescription").textContent =
+        property.description;
+
+      document.getElementById("modalPrice").textContent =
+        `${currency(property.price)} / night`;
+
+      document.getElementById("modalAmenities").innerHTML =
+        property.amenities
+          .map(item => `<span>${escapeHTML(item)}</span>`)
+          .join("");
+
+      document.getElementById("bookingCheckin").value =
+        document.getElementById("checkin").value;
+
+      document.getElementById("bookingCheckout").value =
+        document.getElementById("checkout").value;
+
+      const guests = document.getElementById("bookingGuests");
+
+      guests.innerHTML = "";
+
+      for (let i = 1; i <= property.guests; i++) {
+        const option = document.createElement("option");
+        option.value = String(i);
+        option.textContent = `${i} guest${i === 1 ? "" : "s"}`;
+        guests.appendChild(option);
+      }
+
+      guests.value = String(
+        Math.min(property.guests, Number(
+          document.getElementById("guests").value
+        ) || 2)
+      );
+
+      updateBookingTotal();
+
+      modalOverlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+
+      document.getElementById("closeModal").focus();
+    }
+
+    function closeProperty() {
+      modalOverlay.classList.remove("open");
+      document.body.style.overflow = "";
+
+      lastFocusedElement?.focus();
+    }
+
+    document.getElementById("closeModal")
+      .addEventListener("click", closeProperty);
+
+    modalOverlay.addEventListener("click", event => {
+      if (event.target === modalOverlay) {
+        closeProperty();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (!modalOverlay.classList.contains("open")) return;
+
+      if (event.key === "Escape") {
+        closeProperty();
+      }
+
+      if (event.key === "Tab") {
+        const focusable = [
+          ...modalOverlay.querySelectorAll(
+            "button, input, select, a[href]"
+          )
+        ].filter(element => !element.disabled);
+
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (
+          !event.shiftKey &&
+          document.activeElement === last
+        ) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    /* BOOKING CALCULATION */
+
+    function getNights() {
+      const start =
+        document.getElementById("bookingCheckin").value;
+
+      const end =
+        document.getElementById("bookingCheckout").value;
+
+      if (!start || !end) return 0;
+
+      const difference =
+        Date.parse(end + "T00:00:00Z") -
+        Date.parse(start + "T00:00:00Z");
+
+      return Math.max(
+        0,
+        Math.round(difference / 86400000)
+      );
+    }
+
+    function updateBookingTotal() {
+      if (!selectedProperty) return;
+
+      const nights = getNights();
+
+      document.getElementById("nightCount").textContent =
+        nights > 0
+          ? `${currency(selectedProperty.price)} × ${nights} night${nights === 1 ? "" : "s"}`
+          : "Select valid dates";
+
+      document.getElementById("bookingTotal").textContent =
+        currency(nights * selectedProperty.price);
+    }
+
+    document.getElementById("bookingCheckin")
+      .addEventListener("change", updateBookingTotal);
+
+    document.getElementById("bookingCheckout")
+      .addEventListener("change", updateBookingTotal);
+
+    bookingForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (!selectedProperty) return;
+
+      const checkin =
+        document.getElementById("bookingCheckin").value;
+
+      const checkout =
+        document.getElementById("bookingCheckout").value;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      if (
+        !checkin ||
+        !checkout ||
+        getNights() <= 0 ||
+        new Date(checkin + "T00:00:00") < today
+      ) {
+        showToast("Please select valid future dates");
+        return;
+      }
+
+      const propertyName = selectedProperty.title;
+
+      closeProperty();
+
+      showToast(
+        `Demo request for ${propertyName} created. No real booking was made.`
+      );
+    });
+
+    /* DEMO BUTTONS */
+
+    document.getElementById("hostButton")
+      .addEventListener("click", () => {
+        showToast("Host registration is not available in this prototype");
+      });
+
+    document.getElementById("profileButton")
+      .addEventListener("click", () => {
+        showToast("Account features are not available in this prototype");
+      });
+
+    document.getElementById("promoButton")
+      .addEventListener("click", () => {
+        document.getElementById("stays")
+          .scrollIntoView({ behavior: "smooth" });
+      });
+
+    /* TOAST */
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+
+      clearTimeout(toastTimer);
+
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3500);
+    }
+
+    /* DEFAULT DATES */
+
+    const today = new Date();
+
+    const localDate = date => {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+
+      return `${year}-${month}-${day}`;
+    };
+
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    const dayAfter = new Date(today);
+    dayAfter.setDate(dayAfter.getDate() + 3);
+
+    const todayString = localDate(today);
+
+    [
+      "checkin",
+      "checkout",
+      "bookingCheckin",
+      "bookingCheckout"
+    ].forEach(id => {
+      document.getElementById(id).min = todayString;
+    });
+
+    document.getElementById("checkin").value =
+      localDate(tomorrow);
+
+    document.getElementById("checkout").value =
+      localDate(dayAfter);
+
+    /* INITIAL RENDER */
+
+    renderProperties();
+  </script>
+
+</body>
+</html>

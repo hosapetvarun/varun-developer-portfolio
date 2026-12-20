@@ -1,0 +1,540 @@
+/* ============================================
+   EDUCATION SECTION
+============================================ */
+
+.education-section {
+  position: relative;
+  isolation: isolate;
+
+  container-type: inline-size;
+
+  width: 100%;
+  min-height: 570px;
+
+  overflow: hidden;
+
+  background: #0d1013;
+  color: #ffffff;
+}
+
+/* ============================================
+   BACKGROUND VIDEO
+============================================ */
+
+.education-video {
+  position: absolute;
+  inset: 0;
+
+  z-index: -2;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center bottom;
+
+  pointer-events: none;
+}
+
+/* ============================================
+   VIDEO OVERLAY
+============================================ */
+
+.education-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(7, 14, 17, 0.68) 0%,
+      rgba(7, 14, 17, 0.55) 38%,
+      rgba(7, 14, 17, 0.36) 68%,
+      rgba(7, 14, 17, 0.18) 100%
+    );
+}
+
+/* ============================================
+   MAIN LAYOUT
+============================================ */
+
+.education-content {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.05fr)
+    minmax(0, 1fr);
+
+  grid-template-rows:
+    170px
+    225px;
+
+  column-gap: 12px;
+  row-gap: 8px;
+
+  width: 100%;
+  max-width: 1450px;
+
+  min-height: 570px;
+
+  margin: 0 auto;
+
+  /* Heading starts immediately below top border */
+  padding: 3px 18px 0;
+}
+
+/* ============================================
+   HEADING AT VERY TOP
+============================================ */
+
+.education-heading {
+  grid-column: 2;
+  grid-row: 1;
+
+  align-self: start;
+
+  position: relative;
+  z-index: 3;
+
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  text-align: center;
+}
+
+.education-heading > span {
+  display: block;
+
+  margin: 0;
+
+  color: #e8b682;
+
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.education-heading h2 {
+  margin: 7px 0 9px;
+
+  color: #ffffff;
+
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 800;
+
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+}
+
+.education-heading h2 em {
+  color: #f0a24c;
+  font-style: normal;
+}
+
+.education-heading p {
+  max-width: 350px;
+
+  margin: 0 auto;
+
+  color: rgba(255, 255, 255, 0.78);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   CARDS AS GRID ITEMS
+============================================ */
+
+.education-cards {
+  display: contents;
+}
+
+/* ============================================
+   CARD BASE
+============================================ */
+
+.education-glass-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 180px;
+  min-width: 0;
+  min-height: 0;
+
+  padding: 15px 17px;
+
+  border: 1px solid rgba(225, 177, 127, 0.3);
+  border-radius: 12px;
+
+  background: rgba(29, 25, 24, 0.76);
+
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.25);
+
+  color: #ffffff;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+/* ============================================
+   LEFT CARD: RAISED TO TOP
+============================================ */
+
+.education-card-01 {
+  grid-column: 1;
+  grid-row: 1 / 3;
+
+  align-self: start;
+
+  margin-top: 20px;
+}
+
+/* ============================================
+   MIDDLE CARD: BELOW HEADING
+============================================ */
+
+.education-card-02 {
+  grid-column: 2;
+  grid-row: 2;
+
+  align-self: start;
+
+  margin-top: -25px;
+}
+
+/* ============================================
+   RIGHT CARD: RAISED TO TOP
+============================================ */
+
+.education-card-03 {
+  grid-column: 3;
+  grid-row: 1 / 3;
+
+  align-self: start;
+
+  margin-top: 25px;
+}
+
+/* ============================================
+   HOVER
+============================================ */
+
+.education-glass-card:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(240, 162, 76, 0.7);
+
+  background: rgba(42, 33, 28, 0.83);
+}
+
+/* ============================================
+   CARD TOP
+============================================ */
+
+.education-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  color: #e6b77e;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+}
+
+.education-card-top span:first-child {
+  min-width: 0;
+}
+
+.education-card-top span:last-child {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   CARD BODY
+============================================ */
+
+.education-card-body {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  min-height: 0;
+
+  padding: 15px 0 10px;
+}
+
+.education-year {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #dca56d;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.education-card-body h3 {
+  margin: 0 0 9px;
+
+  color: #ffffff;
+
+  font-size: clamp(16px, 1.55vw, 21px);
+  font-weight: 700;
+
+  line-height: 1.18;
+  letter-spacing: -0.045em;
+}
+
+.education-institution {
+  margin: 0 0 8px;
+
+  color: rgba(255, 255, 255, 0.88);
+
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.education-description {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.69);
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   CARD BOTTOM
+============================================ */
+
+.education-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  padding-top: 10px;
+
+  border-top: 1px solid rgba(225, 177, 127, 0.2);
+
+  color: rgba(255, 255, 255, 0.64);
+
+  font-size: 8px;
+  font-weight: 600;
+
+  letter-spacing: 0.07em;
+}
+
+.education-card-bottom span:last-child {
+  color: #f0a24c;
+
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* ============================================
+   MEDIUM SCREENS
+============================================ */
+
+@container (max-width: 1050px) {
+  .education-content {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1.06fr)
+      minmax(0, 1fr);
+
+    column-gap: 10px;
+
+    padding: 3px 12px 0;
+  }
+
+  .education-glass-card {
+    padding: 13px;
+  }
+
+  .education-heading h2 {
+    font-size: clamp(29px, 4vw, 43px);
+  }
+
+  .education-card-body h3 {
+    font-size: 17px;
+  }
+
+  .education-description {
+    font-size: 9px;
+  }
+}
+
+/* ============================================
+   TABLET
+============================================ */
+
+@container (max-width: 760px) {
+  .education-section {
+    min-height: 650px;
+  }
+
+  .education-content {
+    display: block;
+
+    min-height: 650px;
+    padding: 3px 20px 100px;
+  }
+
+  .education-heading {
+    max-width: 520px;
+
+    margin: 0 auto 24px;
+  }
+
+  .education-heading h2 {
+    font-size: clamp(36px, 6vw, 50px);
+  }
+
+  .education-heading p {
+    font-size: 11px;
+  }
+
+  .education-cards {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+  }
+
+  .education-glass-card {
+    grid-column: auto;
+    grid-row: auto;
+
+    height: auto;
+    min-height: 220px;
+
+    margin: 0;
+    padding: 17px;
+  }
+
+  .education-card-02 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .education-card-03 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .education-card-body h3 {
+    font-size: 19px;
+  }
+
+  .education-description {
+    font-size: 10px;
+  }
+}
+
+/* ============================================
+   MOBILE
+============================================ */
+
+@container (max-width: 520px) {
+  .education-section {
+    min-height: 830px;
+  }
+
+  .education-content {
+    min-height: 830px;
+
+    padding: 3px 15px 110px;
+  }
+
+  .education-heading {
+    margin-bottom: 22px;
+  }
+
+  .education-heading h2 {
+    font-size: clamp(34px, 9vw, 46px);
+  }
+
+  .education-cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .education-glass-card,
+  .education-card-01,
+  .education-card-02,
+  .education-card-03 {
+    grid-column: 1;
+    grid-row: auto;
+
+    height: auto;
+    min-height: 175px;
+
+    margin: 0;
+    padding: 15px;
+  }
+
+  .education-card-body {
+    padding: 12px 0;
+  }
+
+  .education-card-body h3 {
+    font-size: 19px;
+  }
+
+  .education-description {
+    font-size: 10px;
+  }
+
+  .education-glass-card:hover {
+    transform: none;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .education-video {
+    display: none;
+  }
+
+  .education-glass-card {
+    transition: none;
+  }
+}

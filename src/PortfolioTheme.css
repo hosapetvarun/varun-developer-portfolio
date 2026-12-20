@@ -1,0 +1,987 @@
+/* ============================================
+   VARUN HOSAPET PORTFOLIO
+   COMPLETE WEBSITE COLOR THEME
+
+   MAIN BACKGROUND: #0f172a
+
+   COLOR CHANGES ONLY
+   NO LAYOUT CHANGES
+   NO SIZE CHANGES
+   NO ANIMATION CHANGES
+============================================ */
+
+
+/* ============================================
+   GLOBAL DARK THEME
+============================================ */
+
+:root,
+:root[data-theme="dark"] {
+
+  color-scheme: dark;
+
+  --bg: #0f172a;
+
+  --surface: #172238;
+
+  --raised: #1e293b;
+
+  --text: #f1f5f9;
+
+  --soft: #cbd5e1;
+
+  --muted: #94a3b8;
+
+  --subtle: #64748b;
+
+  --line: #334155;
+
+  --accent: #a3e635;
+
+  --accent-text: #0f172a;
+
+}
+
+
+/* ============================================
+   GLOBAL WEBSITE BACKGROUND
+============================================ */
+
+:root:not([data-theme="light"]) {
+  background-color: #0f172a;
+}
+
+:root:not([data-theme="light"]) body,
+:root:not([data-theme="light"]) #root,
+:root:not([data-theme="light"]) .portfolio,
+:root:not([data-theme="light"]) .main-content {
+
+  background-color: #0f172a;
+
+}
+
+
+/* ============================================
+   SIDEBAR
+
+   PRESERVE:
+   - Planet
+   - Particles
+   - Canvas
+   - Navigation
+   - Existing dimensions
+============================================ */
+
+:root:not([data-theme="light"]) .sidebar {
+
+  background-color: #172238;
+
+  border-color: #334155;
+
+}
+
+
+/* ============================================
+   SIDEBAR OVERLAY
+
+   Same gradient opacity and positions.
+   Only replace green with slate.
+============================================ */
+
+:root:not([data-theme="light"])
+.sidebar-background-overlay {
+
+  background:
+    linear-gradient(
+      to bottom,
+
+      rgba(23, 34, 56, 0.98) 0%,
+
+      rgba(23, 34, 56, 0.96) 18%,
+
+      rgba(23, 34, 56, 0.55) 29%,
+
+      rgba(23, 34, 56, 0.02) 40%,
+
+      rgba(23, 34, 56, 0.02) 60%,
+
+      rgba(23, 34, 56, 0.48) 72%,
+
+      rgba(23, 34, 56, 0.96) 82%,
+
+      rgba(23, 34, 56, 1) 100%
+    );
+
+}
+
+
+/* ============================================
+   SIDEBAR NAVIGATION
+============================================ */
+
+:root:not([data-theme="light"])
+.sidebar-content {
+
+  color: var(--text);
+
+}
+
+:root:not([data-theme="light"])
+.nav-link {
+
+  color: var(--muted);
+
+}
+
+:root:not([data-theme="light"])
+.nav-link:hover,
+
+:root:not([data-theme="light"])
+.nav-link.active {
+
+  color: var(--text);
+
+}
+
+:root:not([data-theme="light"])
+.nav-link.active .nav-number {
+
+  color: var(--accent);
+
+}
+
+
+/* ============================================
+   MOBILE HEADER AND NAVIGATION
+============================================ */
+
+:root:not([data-theme="light"])
+.mobile-header,
+
+:root:not([data-theme="light"])
+.mobile-nav {
+
+  background-color: #172238;
+
+  border-color: #334155;
+
+}
+
+
+/* ============================================
+   HERO SECTION
+============================================ */
+
+:root:not([data-theme="light"])
+.hero {
+
+  background-color: #0f172a;
+
+  color: var(--text);
+
+  border-color: var(--line);
+
+}
+
+
+/* ============================================
+   GENERAL CONTENT SECTIONS
+============================================ */
+
+:root:not([data-theme="light"])
+.content-section {
+
+  background-color: #0f172a;
+
+  color: var(--text);
+
+}
+
+
+/* ============================================
+   IDENTITY SECTION
+
+   ACTUAL BACKGROUND REPLACEMENT
+============================================ */
+
+:root:not([data-theme="light"])
+.identity-section {
+
+  background-color: #0f172a;
+
+  color: #f1f5f9;
+
+}
+
+
+/* ============================================
+   IDENTITY BACKGROUND EFFECTS
+
+   Preserve gradients and their geometry.
+   Change green tones to slate blue.
+============================================ */
+
+:root:not([data-theme="light"])
+.identity-section::before {
+
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgba(100, 116, 139, 0.12),
+      transparent 44%
+    ),
+
+    radial-gradient(
+      ellipse at 70% 80%,
+      rgba(51, 65, 85, 0.12),
+      transparent 45%
+    ),
+
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 47px,
+      rgba(148, 163, 184, 0.06) 48px
+    );
+
+}
+
+
+/* ============================================
+   IDENTITY SECTION LABEL
+============================================ */
+
+:root:not([data-theme="light"])
+.identity-section-label {
+
+  color: #94a3b8;
+
+}
+
+:root:not([data-theme="light"])
+.identity-section-label i {
+
+  background: #334155;
+
+}
+
+
+/* ============================================
+   IDENTITY HEADING
+============================================ */
+
+:root:not([data-theme="light"])
+.identity-heading h2 {
+
+  color: #f1f5f9;
+
+}
+
+:root:not([data-theme="light"])
+.identity-heading h2 em {
+
+  color: #a3e635;
+
+}
+
+:root:not([data-theme="light"])
+.identity-heading .eyebrow {
+
+  color: #a3e635;
+
+}
+
+
+/* ============================================
+   FLOATING TECHNOLOGY CARDS
+============================================ */
+
+:root:not([data-theme="light"])
+.identity-tech {
+
+  background: rgba(30, 41, 59, 0.91);
+
+  border-color: rgba(148, 163, 184, 0.18);
+
+  color: #f1f5f9;
+
+}
+
+
+/* ============================================
+   TECHNOLOGY CARD HOVER
+============================================ */
+
+:root:not([data-theme="light"])
+.identity-tech:hover,
+
+:root:not([data-theme="light"])
+.identity-tech:focus-visible {
+
+  background: #263650;
+
+  border-color: #a3e635;
+
+}
+
+
+/* ============================================
+   TECHNOLOGY ICON BACKGROUND
+============================================ */
+
+:root:not([data-theme="light"])
+.identity-tech-icon {
+
+  background: #334155;
+
+}
+
+:root:not([data-theme="light"])
+.identity-tech-name {
+
+  color: #f1f5f9;
+
+}
+
+:root:not([data-theme="light"])
+.identity-tech-arrow {
+
+  color: #a3e635;
+
+}
+
+
+/* ============================================
+   PARTICLE PORTRAIT
+
+   No background added to the canvas.
+   Preserve transparent rendering.
+============================================ */
+
+:root:not([data-theme="light"])
+.portrait-frame {
+
+  background: transparent;
+
+}
+
+:root:not([data-theme="light"])
+.portrait-stage {
+
+  background: transparent;
+
+}
+
+
+/* ============================================
+   PORTRAIT LOADING SCREEN
+============================================ */
+
+:root:not([data-theme="light"])
+.portrait-loader {
+
+  color: #f1f5f9;
+
+}
+
+:root:not([data-theme="light"])
+.portrait-loader-caption {
+
+  color: #94a3b8;
+
+}
+
+:root:not([data-theme="light"])
+.portrait-error {
+
+  background: #1e293b;
+
+  border-color: #334155;
+
+}
+
+
+/* ============================================
+   IDENTITY SIGNATURE
+============================================ */
+
+:root:not([data-theme="light"])
+.identity-signature {
+
+  border-color: #334155;
+
+}
+
+:root:not([data-theme="light"])
+.identity-signature strong {
+
+  color: #f1f5f9;
+
+}
+
+:root:not([data-theme="light"])
+.identity-signature span,
+
+:root:not([data-theme="light"])
+.identity-signature p {
+
+  color: #94a3b8;
+
+}
+
+
+/* ============================================
+   SELECTED PROJECTS
+
+   ALL PROJECTS BACKGROUNDS
+============================================ */
+
+:root:not([data-theme="light"])
+.vw-projects-section {
+
+  --vw-bg: #0f172a;
+
+  --vw-text: #f1f5f9;
+
+  --vw-muted: #94a3b8;
+
+  --vw-accent: #a3e635;
+
+  --vw-surface: #172238;
+
+  --vw-raised: #1e293b;
+
+  --vw-line: #334155;
+
+  background-color: #0f172a;
+
+}
+
+
+/* ============================================
+   PROJECTS ANIMATION STAGE
+============================================ */
+
+:root:not([data-theme="light"])
+.vw-stage {
+
+  background-color: #0f172a;
+
+}
+
+
+/* ============================================
+   PROJECT SHOWCASE
+============================================ */
+
+:root:not([data-theme="light"])
+.vw-showcase {
+
+  background-color: #0f172a;
+
+}
+
+
+/* ============================================
+   SUPPORT PREVIOUS PROJECT COMPONENTS
+============================================ */
+
+:root:not([data-theme="light"])
+.rh-projects-section,
+
+:root:not([data-theme="light"])
+.rh-stage,
+
+:root:not([data-theme="light"])
+.rh-showcase,
+
+:root:not([data-theme="light"])
+.hx-projects-section,
+
+:root:not([data-theme="light"])
+.hx-sticky-stage,
+
+:root:not([data-theme="light"])
+.hx-showcase,
+
+:root:not([data-theme="light"])
+.hp-projects-section,
+
+:root:not([data-theme="light"])
+.hp-sticky {
+
+  background-color: #0f172a;
+
+}
+
+
+/* ============================================
+   EDUCATION SECTION
+
+   REPLACE ORIGINAL #0d1013
+============================================ */
+
+:root:not([data-theme="light"])
+.education-section {
+
+  background-color: #0f172a;
+
+  color: #f1f5f9;
+
+}
+
+
+/* ============================================
+   EDUCATION VIDEO
+
+   Preserve the video and its positioning.
+   Add matching slate color treatment through
+   the original overlay.
+============================================ */
+
+:root:not([data-theme="light"])
+.education-overlay {
+
+  background:
+    linear-gradient(
+      to bottom,
+
+      rgba(15, 23, 42, 0.68) 0%,
+
+      rgba(15, 23, 42, 0.55) 38%,
+
+      rgba(15, 23, 42, 0.36) 68%,
+
+      rgba(15, 23, 42, 0.18) 100%
+    );
+
+}
+
+
+/* ============================================
+   EDUCATION HEADING
+
+   Preserve the original amber accent.
+============================================ */
+
+:root:not([data-theme="light"])
+.education-heading h2 {
+
+  color: #f1f5f9;
+
+}
+
+
+/* ============================================
+   EDUCATION GLASS CARDS
+============================================ */
+
+:root:not([data-theme="light"])
+.education-glass-card {
+
+  background: rgba(30, 41, 59, 0.76);
+
+  border-color: rgba(148, 163, 184, 0.3);
+
+  color: #f1f5f9;
+
+}
+
+
+/* ============================================
+   EDUCATION CARD HOVER
+============================================ */
+
+:root:not([data-theme="light"])
+.education-glass-card:hover {
+
+  background: rgba(40, 54, 77, 0.83);
+
+  border-color: rgba(240, 162, 76, 0.7);
+
+}
+
+
+/* ============================================
+   EDUCATION TEXT COLORS
+============================================ */
+
+:root:not([data-theme="light"])
+.education-card-body h3 {
+
+  color: #f1f5f9;
+
+}
+
+:root:not([data-theme="light"])
+.education-institution {
+
+  color: rgba(241, 245, 249, 0.88);
+
+}
+
+:root:not([data-theme="light"])
+.education-description {
+
+  color: rgba(241, 245, 249, 0.69);
+
+}
+
+
+/* ============================================
+   FOOTER / CONTACT SECTION
+
+   ORIGINAL BACKGROUND: #0d0d0d
+   NEW BACKGROUND: #0f172a
+============================================ */
+
+:root:not([data-theme="light"])
+.vf {
+
+  --vf-text: #f1f5f9;
+
+  --vf-muted: #94a3b8;
+
+  --vf-word: #24344f;
+
+  background:
+    radial-gradient(
+      ellipse 50% 25% at 78% 16%,
+      rgba(148, 163, 184, 0.07),
+      transparent 80%
+    ),
+    #0f172a;
+
+  color: var(--vf-text);
+
+}
+
+
+/* ============================================
+   FOOTER HEADING
+============================================ */
+
+:root:not([data-theme="light"])
+.vf h2 {
+
+  color: #f1f5f9;
+
+}
+
+:root:not([data-theme="light"])
+.vf h3 {
+
+  color: #e2e8f0;
+
+}
+
+
+/* ============================================
+   FOOTER DESCRIPTION
+============================================ */
+
+:root:not([data-theme="light"])
+.vf-description {
+
+  color: #94a3b8;
+
+}
+
+:root:not([data-theme="light"])
+.vf-brand p {
+
+  color: #94a3b8;
+
+}
+
+
+/* ============================================
+   FOOTER PILL
+============================================ */
+
+:root:not([data-theme="light"])
+.vf-pill {
+
+  background: #1e293b;
+
+}
+
+
+/* ============================================
+   FOOTER EMAIL INPUT
+============================================ */
+
+:root:not([data-theme="light"])
+.vf-email-form {
+
+  background:
+    linear-gradient(
+      115deg,
+      rgba(30, 41, 59, 0.9),
+      rgba(15, 23, 42, 0.9)
+    );
+
+  border-color: #334155;
+
+}
+
+
+/* ============================================
+   FOOTER LINKS
+============================================ */
+
+:root:not([data-theme="light"])
+.vf-column a {
+
+  color: #94a3b8;
+
+}
+
+:root:not([data-theme="light"])
+.vf-column a:hover {
+
+  color: var(--vf-amber);
+
+}
+
+
+/* ============================================
+   FOOTER WORDMARK
+============================================ */
+
+:root:not([data-theme="light"])
+.vf-wordmark {
+
+  color: #24344f;
+
+}
+
+
+/* ============================================
+   FOOTER IMAGE FADE
+
+   Replace black fade with slate.
+============================================ */
+
+:root:not([data-theme="light"])
+.vf-editor::after {
+
+  background:
+    linear-gradient(
+      transparent,
+      #0f172a 92%
+    );
+
+}
+
+:root:not([data-theme="light"])
+.vf-bottom::after {
+
+  background:
+    linear-gradient(
+      transparent,
+      rgba(15, 23, 42, 0.4)
+    );
+
+}
+
+
+/* ============================================
+   FOOTER COPYRIGHT
+============================================ */
+
+:root:not([data-theme="light"])
+.vf-copyright {
+
+  color: #94a3b8;
+
+}
+
+
+/* ============================================
+   LIGHT MODE
+
+   Preserve the global theme toggle.
+   These sections follow the light palette
+   instead of retaining hardcoded dark colors.
+============================================ */
+
+:root[data-theme="light"]
+.identity-section,
+
+:root[data-theme="light"]
+.education-section,
+
+:root[data-theme="light"]
+.vw-projects-section,
+
+:root[data-theme="light"]
+.vw-stage,
+
+:root[data-theme="light"]
+.vw-showcase {
+
+  background-color: var(--bg);
+
+  color: var(--text);
+
+}
+
+:root[data-theme="light"]
+.identity-heading h2,
+
+:root[data-theme="light"]
+.identity-signature strong {
+
+  color: var(--text);
+
+}
+
+:root[data-theme="light"]
+.identity-tech {
+
+  background: rgba(255, 255, 255, 0.9);
+
+  border-color: var(--line);
+
+  color: var(--text);
+
+}
+
+:root[data-theme="light"]
+.identity-tech-name {
+
+  color: var(--text);
+
+}
+
+:root[data-theme="light"]
+.identity-tech-icon {
+
+  background: var(--raised);
+
+}
+
+:root[data-theme="light"]
+.identity-section-label,
+
+:root[data-theme="light"]
+.portrait-loader,
+
+:root[data-theme="light"]
+.identity-signature span,
+
+:root[data-theme="light"]
+.identity-signature p {
+
+  color: var(--muted);
+
+}
+
+:root[data-theme="light"]
+.vw-projects-section {
+
+  --vw-bg: var(--bg);
+
+  --vw-text: var(--text);
+
+  --vw-muted: var(--muted);
+
+  --vw-accent: var(--accent);
+
+  --vw-surface: var(--surface);
+
+  --vw-raised: var(--raised);
+
+  --vw-line: var(--line);
+
+}
+
+:root[data-theme="light"]
+.education-overlay {
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(241, 245, 249, 0.82) 0%,
+      rgba(241, 245, 249, 0.72) 38%,
+      rgba(241, 245, 249, 0.58) 68%,
+      rgba(241, 245, 249, 0.4) 100%
+    );
+
+}
+
+:root[data-theme="light"]
+.education-heading h2,
+
+:root[data-theme="light"]
+.education-card-body h3 {
+
+  color: var(--text);
+
+}
+
+:root[data-theme="light"]
+.education-glass-card {
+
+  background: rgba(255, 255, 255, 0.85);
+
+  border-color: var(--line);
+
+  color: var(--text);
+
+}
+
+:root[data-theme="light"]
+.education-institution,
+
+:root[data-theme="light"]
+.education-description {
+
+  color: var(--muted);
+
+}
+
+
+/* ============================================
+   FOOTER REMAINS DARK IN LIGHT MODE
+
+   This preserves readable white footer text
+   and your original footer presentation.
+============================================ */
+
+:root[data-theme="light"]
+.vf {
+
+  background:
+    radial-gradient(
+      ellipse 50% 25% at 78% 16%,
+      rgba(148, 163, 184, 0.07),
+      transparent 80%
+    ),
+    #0f172a;
+
+  color: #f1f5f9;
+
+}
+
+:root[data-theme="light"]
+.vf-editor::after {
+
+  background:
+    linear-gradient(
+      transparent,
+      #0f172a 92%
+    );
+
+}
+
+:root[data-theme="light"]
+.vf-bottom::after {
+
+  background:
+    linear-gradient(
+      transparent,
+      rgba(15, 23, 42, 0.4)
+    );
+
+}

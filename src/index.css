@@ -1,0 +1,282 @@
+/* ============================================
+   VARUN HOSAPET PORTFOLIO
+   VERSION 3: MUTED OLIVE MIST
+   ============================================ */
+
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ============================================
+   LIGHT MODE VARIABLES
+   ============================================ */
+
+html:root[data-theme='light'] {
+  --bg: #DEE5D7;
+  --surface: #ECF0E7;
+  --raised: #CEDBC5;
+
+  --text: #1B281B;
+  --soft: #405040;
+  --muted: #526653;
+  --subtle: #657766;
+
+  --line: #BDCCB8;
+
+  --accent: #648B20;
+  --accent-text: #142205;
+}
+
+/* ============================================
+   LIGHT BACKGROUNDS
+   ============================================ */
+
+:root[data-theme='light'] body,
+:root[data-theme='light'] .portfolio,
+:root[data-theme='light'] .main-content {
+  background: var(--bg);
+}
+
+:root[data-theme='light'] .sidebar,
+:root[data-theme='light'] .mobile-header,
+:root[data-theme='light'] .mobile-nav {
+  background: var(--surface);
+}
+
+/* ============================================
+   TEXT CONTRAST
+   ============================================ */
+
+:root[data-theme='light'] .hero h1,
+:root[data-theme='light'] .sidebar-intro h2,
+:root[data-theme='light'] .section-intro h2,
+:root[data-theme='light'] .education-detail h3,
+:root[data-theme='light'] .contact-body h2 {
+  color: var(--text);
+}
+
+:root[data-theme='light'] .hero-description,
+:root[data-theme='light'] .sidebar-intro > p:last-child,
+:root[data-theme='light'] .project-content > p,
+:root[data-theme='light'] .education-detail > p:last-child,
+:root[data-theme='light'] .contact-body > p:not(.eyebrow) {
+  color: var(--soft);
+}
+
+:root[data-theme='light'] .micro,
+:root[data-theme='light'] .section-heading,
+:root[data-theme='light'] .project-meta,
+:root[data-theme='light'] .education-year,
+:root[data-theme='light'] .main-footer {
+  color: var(--muted);
+}
+
+/* ============================================
+   SIDEBAR
+   ============================================ */
+
+:root[data-theme='light'] .brand,
+:root[data-theme='light'] .nav-link.active {
+  color: var(--text);
+}
+
+:root[data-theme='light'] .nav-link {
+  color: var(--muted);
+}
+
+:root[data-theme='light'] .nav-link:hover {
+  color: var(--text);
+}
+
+:root[data-theme='light'] .nav-link.active .nav-number {
+  color: #527417;
+}
+
+/* ============================================
+   GREEN ACCENTS
+   ============================================ */
+
+:root[data-theme='light'] .eyebrow,
+:root[data-theme='light'] .project-content h3 span,
+:root[data-theme='light'] .project:hover h3,
+:root[data-theme='light'] .text-link {
+  color: #527417;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+:root[data-theme='light'] .button.primary {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+:root[data-theme='light'] .button.primary:hover {
+  background: #92B842;
+}
+
+:root[data-theme='light'] .button.secondary {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+/* ============================================
+   PROJECTS GRID
+   ============================================ */
+
+#projects .projects-list {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+  align-items: stretch;
+}
+
+#projects .project {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  height: 100%;
+
+  padding: 18px;
+
+  border: 1px solid var(--line);
+  border-radius: 14px;
+
+  background: var(--surface);
+
+  overflow: hidden;
+
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    box-shadow 0.3s,
+    opacity 0.7s,
+    transform 0.7s;
+}
+
+#projects .project:hover,
+#projects .project:focus-within {
+  background: var(--raised);
+  border-color: var(--accent);
+
+  box-shadow: 0 15px 35px #0002;
+}
+
+#projects .project-visual {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 175px;
+}
+
+#projects .project-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  padding: 9px 2px 2px;
+}
+
+#projects .project-content h3 {
+  font-size: clamp(19px, 1.7vw, 26px);
+}
+
+#projects .project-footer {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* ============================================
+   LIGHT MODE CARDS
+   ============================================ */
+
+:root[data-theme='light'] #projects .project {
+  background: #F7FAF3;
+  border-color: #BDCCB8;
+}
+
+:root[data-theme='light'] #projects .project:hover,
+:root[data-theme='light'] #projects .project:focus-within {
+  background: #ECF0E7;
+  border-color: #648B20;
+}
+
+:root[data-theme='light'] .project-content h3 {
+  color: var(--text);
+}
+
+/* ============================================
+   EDUCATION
+   ============================================ */
+
+:root[data-theme='light'] .education-timeline,
+:root[data-theme='light'] .education-item {
+  border-color: var(--line);
+}
+
+/* ============================================
+   ORIGINAL DARK IDENTITY SECTION
+   ============================================ */
+
+:root[data-theme='light'] .identity-section {
+  background-color: #0F110D;
+  color: #F0E5C8;
+}
+
+:root[data-theme='light'] .identity-section .eyebrow {
+  color: #ADF052;
+}
+
+:root[data-theme='light'] .identity-section .identity-tech-name {
+  color: #F1F5ED;
+}
+
+/* ============================================
+   RESPONSIVE GRID
+   ============================================ */
+
+@media (max-width: 1100px) {
+  #projects .projects-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #projects .project {
+    max-width: none;
+  }
+}
+
+@media (max-width: 580px) {
+  #projects .project {
+    padding: 14px;
+  }
+
+  #projects .project-visual {
+    min-height: 0;
+  }
+
+  #projects .project-content h3 {
+    font-size: 22px;
+  }
+}

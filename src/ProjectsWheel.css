@@ -1,0 +1,1240 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+/* ============================================
+   PROJECT SECTION THEME
+
+   Brittany Chiang-inspired background:
+   #0f172a
+
+   COLOR CHANGE IS SCOPED TO PROJECTS.
+============================================ */
+
+.vw-projects-section {
+  --vw-bg: #0f172a;
+
+  --vw-text: #e2e8f0;
+
+  --vw-muted: #94a3b8;
+
+  --vw-accent: var(--accent, #a3ea35);
+
+  --vw-surface: #1e293b;
+
+  --vw-raised: #243247;
+
+  --vw-line: rgba(226, 232, 240, 0.12);
+
+  position: relative;
+
+  width: 100%;
+
+  background: var(--vw-bg);
+
+  color: var(--vw-text);
+
+  isolation: isolate;
+
+  font-family:
+    "Manrope",
+    Arial,
+    sans-serif;
+
+  border-bottom:
+    1px solid var(--vw-line);
+}
+
+.vw-projects-section *,
+.vw-projects-section *::before,
+.vw-projects-section *::after {
+  box-sizing: border-box;
+}
+
+/* ============================================
+   SCROLL STORY
+============================================ */
+
+.vw-scroll-story {
+  position: relative;
+
+  width: 100%;
+
+  height: 285svh;
+}
+
+.vw-stage {
+  position: sticky;
+
+  top: 0;
+
+  width: 100%;
+  height: 100svh;
+
+  overflow: hidden;
+
+  background: var(--vw-bg);
+
+  isolation: isolate;
+}
+
+/* ============================================
+   SECTION BAR
+============================================ */
+
+.vw-section-bar {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  z-index: 30;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 16px;
+
+  padding:
+    clamp(18px, 2.2vw, 30px)
+    clamp(20px, 3vw, 45px);
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.025em;
+
+  pointer-events: none;
+}
+
+.vw-section-bar span:nth-child(2) {
+  color: var(--vw-accent);
+
+  font-family:
+    "JetBrains Mono",
+    monospace;
+
+  font-size: 10px;
+}
+
+.vw-section-bar span:last-child {
+  color: var(--vw-muted);
+}
+
+/* ============================================
+   INTRODUCTION
+============================================ */
+
+.vw-intro {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 12;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  pointer-events: none;
+
+  will-change: opacity;
+}
+
+.vw-intro-inner {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: min(92%, 1300px);
+
+  transform: translateY(-2%);
+}
+
+/* ============================================
+   FIRST LINE
+============================================ */
+
+.vw-intro-first {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  width: 100%;
+
+  will-change: transform;
+}
+
+.vw-intro-text {
+  display: flex;
+
+  align-items: center;
+
+  white-space: nowrap;
+
+  color: var(--vw-text);
+
+  font-family:
+    "Anton",
+    Impact,
+    sans-serif;
+
+  font-size: clamp(
+    68px,
+    13vw,
+    205px
+  );
+
+  font-weight: 400;
+
+  line-height: 0.98;
+}
+
+/* ============================================
+   VARUN MONOGRAM
+============================================ */
+
+.vw-intro-monogram {
+  flex-shrink: 0;
+
+  display: grid;
+
+  place-items: center;
+
+  width: clamp(
+    85px,
+    12vw,
+    180px
+  );
+
+  aspect-ratio: 4 / 5;
+
+  background: var(--vw-accent);
+
+  color: var(--vw-bg);
+
+  font-family:
+    "Anton",
+    Impact,
+    sans-serif;
+
+  font-size: clamp(
+    45px,
+    7vw,
+    100px
+  );
+
+  font-weight: 400;
+
+  line-height: 1;
+}
+
+/* ============================================
+   SECOND LINE: VARUN
+============================================ */
+
+.vw-intro-second {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  width: 100%;
+
+  white-space: nowrap;
+
+  color: var(--vw-text);
+
+  font-family:
+    "Anton",
+    Impact,
+    sans-serif;
+
+  font-size: clamp(
+    100px,
+    19vw,
+    290px
+  );
+
+  font-weight: 400;
+
+  line-height: 0.95;
+
+  letter-spacing: -0.015em;
+
+  will-change: transform;
+}
+
+/* ============================================
+   LETTER INTRO
+============================================ */
+
+.vw-letter {
+  display: inline-block;
+
+  animation:
+    vw-letter-rise
+    0.75s
+    cubic-bezier(0.2, 0.75, 0.2, 1)
+    both;
+}
+
+@keyframes vw-letter-rise {
+  from {
+    transform: translateY(65%);
+
+    opacity: 0;
+
+    filter: blur(10px);
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(0);
+
+    opacity: 1;
+
+    filter: blur(0);
+  }
+}
+
+/* ============================================
+   PROJECT COUNTER
+============================================ */
+
+.vw-intro-count {
+  align-self: flex-start;
+
+  margin-top: 18px;
+
+  color: var(--vw-accent);
+
+  font-family:
+    "JetBrains Mono",
+    monospace;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.04em;
+}
+
+/* ============================================
+   3D RIBBON
+============================================ */
+
+.vw-ribbon-view {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 8;
+
+  perspective-origin: 50% 50%;
+
+  pointer-events: none;
+}
+
+.vw-ribbon-scene {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 0;
+  height: 0;
+
+  transform-style: preserve-3d;
+}
+
+.vw-ribbon-group,
+.vw-ribbon-screw {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 0;
+  height: 0;
+
+  transform-style: preserve-3d;
+}
+
+.vw-ribbon-group {
+  will-change:
+    transform,
+    opacity;
+}
+
+.vw-ribbon-screw {
+  will-change: transform;
+}
+
+.vw-ribbon-slice {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  transform-origin: 0 0;
+
+  background-repeat: no-repeat;
+
+  backface-visibility: hidden;
+}
+
+/* ============================================
+   SIX PROJECTS LANDING STAGE
+============================================ */
+
+.vw-landing {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 15;
+
+  display: flex;
+  flex-direction: column;
+
+  padding:
+    clamp(75px, 11vh, 120px)
+    clamp(20px, 4vw, 65px)
+    35px;
+
+  pointer-events: none;
+
+  visibility: hidden;
+
+  opacity: 0;
+}
+
+/* ============================================
+   LANDING HEADER
+============================================ */
+
+.vw-landing-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  flex-shrink: 0;
+
+  margin-bottom: 22px;
+
+  padding-bottom: 13px;
+
+  border-bottom:
+    1px solid var(--vw-line);
+
+  font-family:
+    "JetBrains Mono",
+    monospace;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.08em;
+}
+
+.vw-landing-header span {
+  color: var(--vw-accent);
+}
+
+.vw-landing-header strong {
+  color: var(--vw-text);
+
+  font-size: 12px;
+}
+
+/* ============================================
+   LANDING GRID
+============================================ */
+
+.vw-landing-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    clamp(16px, 2vw, 28px);
+
+  align-content: start;
+
+  flex: 1;
+
+  min-height: 0;
+
+  width: 100%;
+}
+
+/* ============================================
+   LANDING CARDS
+
+   JavaScript controls:
+   - Translation
+   - Perspective
+   - Rotation
+   - Scale
+   - Blur
+   - Opacity
+============================================ */
+
+.vw-preview-card {
+  min-width: 0;
+
+  transform-origin: center;
+
+  opacity: 0;
+
+  will-change:
+    transform,
+    opacity;
+}
+
+.vw-preview-card .vw-project-image {
+  aspect-ratio: 3 / 2;
+}
+
+.vw-preview-card .vw-project-details {
+  padding-top: 10px;
+}
+
+.vw-preview-card .vw-project-topline {
+  margin-bottom: 6px;
+
+  font-size: 8px;
+}
+
+.vw-preview-card .vw-project-details h3 {
+  font-size: clamp(
+    13px,
+    1.4vw,
+    19px
+  );
+}
+
+/* ============================================
+   SCROLL HINT
+============================================ */
+
+.vw-scroll-hint {
+  position: absolute;
+
+  right: clamp(
+    20px,
+    3vw,
+    45px
+  );
+
+  bottom: 25px;
+
+  z-index: 20;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  color: var(--vw-muted);
+
+  font-family:
+    "JetBrains Mono",
+    monospace;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.1em;
+
+  pointer-events: none;
+}
+
+.vw-scroll-hint span {
+  display: grid;
+
+  place-items: center;
+
+  width: 35px;
+  height: 35px;
+
+  border:
+    1px solid var(--vw-line);
+
+  border-radius: 50%;
+
+  color: var(--vw-accent);
+
+  font-size: 19px;
+}
+
+/* ============================================
+   FULL PROJECT SHOWCASE
+
+   NORMAL DOCUMENT FLOW.
+   NO NESTED SCROLLING.
+============================================ */
+
+.vw-showcase {
+  position: relative;
+
+  width: 100%;
+
+  height: auto;
+
+  padding:
+    clamp(28px, 4vw, 55px)
+    clamp(20px, 5vw, 85px)
+    65px;
+
+  background: var(--vw-bg);
+
+  color: var(--vw-text);
+
+  overflow: visible;
+}
+
+/* ============================================
+   SHOWCASE HEADER
+============================================ */
+
+.vw-showcase-header {
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  max-width: 1500px;
+
+  margin: 0 auto 28px;
+
+  padding-bottom: 22px;
+
+  border-bottom:
+    1px solid var(--vw-line);
+}
+
+.vw-eyebrow {
+  display: block;
+
+  color: var(--vw-accent);
+
+  font-family:
+    "JetBrains Mono",
+    monospace;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.12em;
+}
+
+.vw-showcase-header h2 {
+  margin: 11px 0 0;
+
+  font-size: clamp(
+    32px,
+    4.5vw,
+    62px
+  );
+
+  font-weight: 800;
+
+  line-height: 1.08;
+
+  letter-spacing: -0.065em;
+}
+
+.vw-showcase-header h2 em {
+  color: var(--vw-accent);
+
+  font-style: normal;
+}
+
+.vw-showcase-header p {
+  margin: 12px 0 0;
+
+  color: var(--vw-muted);
+
+  font-size: 12px;
+
+  line-height: 1.65;
+}
+
+.vw-showcase-count {
+  flex-shrink: 0;
+
+  color: var(--vw-muted);
+
+  font-family:
+    "JetBrains Mono",
+    monospace;
+
+  font-size: 10px;
+
+  letter-spacing: 0.1em;
+}
+
+/* ============================================
+   FINAL PROJECT GRID
+============================================ */
+
+.vw-project-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    clamp(28px, 3vw, 45px)
+    clamp(18px, 2vw, 30px);
+
+  width: 100%;
+
+  max-width: 1500px;
+
+  margin: 0 auto;
+}
+
+/* ============================================
+   PROJECT CARD
+============================================ */
+
+.vw-project-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+.vw-project-image {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 3 / 2;
+
+  overflow: hidden;
+
+  border-radius: 9px;
+
+  border:
+    1px solid var(--vw-line);
+
+  background: var(--vw-raised);
+
+  transition:
+    transform 0.4s
+      cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
+}
+
+.vw-project-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.5s
+      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vw-project-grid
+.vw-project-card:hover
+.vw-project-image {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 20px 45px
+    rgba(0, 0, 0, 0.2);
+}
+
+.vw-project-grid
+.vw-project-card:hover
+.vw-project-image img {
+  transform: scale(1.04);
+}
+
+.vw-project-number {
+  position: absolute;
+
+  top: 10px;
+  right: 10px;
+
+  z-index: 5;
+
+  padding: 6px 9px;
+
+  border-radius: 4px;
+
+  background:
+    rgba(0, 0, 0, 0.6);
+
+  color: white;
+
+  font-family:
+    "JetBrains Mono",
+    monospace;
+
+  font-size: 10px;
+}
+
+/* ============================================
+   PROJECT DETAILS
+============================================ */
+
+.vw-project-details {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  padding-top: 15px;
+}
+
+.vw-project-topline {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 10px;
+
+  color: var(--vw-accent);
+
+  font-family:
+    "JetBrains Mono",
+    monospace;
+
+  font-size: 9px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.08em;
+}
+
+.vw-project-topline span:last-child {
+  color: var(--vw-muted);
+}
+
+.vw-project-details h3 {
+  margin: 0;
+
+  color: var(--vw-text);
+
+  font-size: clamp(
+    18px,
+    1.5vw,
+    23px
+  );
+
+  font-weight: 800;
+
+  line-height: 1.25;
+
+  letter-spacing: -0.045em;
+}
+
+.vw-project-details p {
+  margin: 11px 0 0;
+
+  color: var(--vw-muted);
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+/* ============================================
+   TECHNOLOGY TAGS
+============================================ */
+
+.vw-technologies {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 6px;
+
+  margin-top: 15px;
+}
+
+.vw-technologies span {
+  padding: 6px 9px;
+
+  border:
+    1px solid var(--vw-line);
+
+  border-radius: 5px;
+
+  background: var(--vw-surface);
+
+  color: var(--vw-text);
+
+  font-family:
+    "JetBrains Mono",
+    monospace;
+
+  font-size: 9px;
+}
+
+/* ============================================
+   PROJECT LINKS
+============================================ */
+
+.vw-project-links {
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 16px;
+
+  margin-top: auto;
+
+  padding-top: 18px;
+}
+
+.vw-project-links a {
+  display: inline-block;
+
+  padding-bottom: 5px;
+
+  border-bottom:
+    1px solid var(--vw-accent);
+
+  color: var(--vw-accent);
+
+  font-family:
+    "JetBrains Mono",
+    monospace;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.vw-project-links a:hover {
+  opacity: 0.7;
+
+  transform: translateX(3px);
+}
+
+.vw-project-links > span {
+  color: var(--vw-muted);
+
+  font-family:
+    "JetBrains Mono",
+    monospace;
+
+  font-size: 10px;
+
+  font-weight: 600;
+}
+
+/* ============================================
+   SHOWCASE FOOTER
+============================================ */
+
+.vw-showcase-footer {
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  max-width: 1500px;
+
+  margin: 45px auto 0;
+
+  padding-top: 17px;
+
+  border-top:
+    1px solid var(--vw-line);
+
+  color: var(--vw-muted);
+
+  font-family:
+    "JetBrains Mono",
+    monospace;
+
+  font-size: 10px;
+
+  letter-spacing: 0.08em;
+}
+
+/* ============================================
+   TABLET
+============================================ */
+
+@media (max-width: 1000px) {
+  .vw-project-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .vw-intro-text {
+    font-size: clamp(
+      60px,
+      12vw,
+      125px
+    );
+  }
+
+  .vw-intro-second {
+    font-size: clamp(
+      90px,
+      18vw,
+      190px
+    );
+  }
+
+  .vw-section-bar span:nth-child(2) {
+    display: none;
+  }
+}
+
+/* ============================================
+   MOBILE
+============================================ */
+
+@media (max-width: 650px) {
+  .vw-scroll-story {
+    height: 250svh;
+  }
+
+  .vw-stage {
+    height: 100svh;
+  }
+
+  .vw-section-bar {
+    padding: 20px;
+    font-size: 9px;
+  }
+
+  .vw-section-bar span:last-child {
+    font-size: 8px;
+  }
+
+  .vw-intro-inner {
+    width: 94%;
+  }
+
+  .vw-intro-first {
+    gap: 8px;
+  }
+
+  .vw-intro-text {
+    font-size: clamp(
+      48px,
+      11.5vw,
+      75px
+    );
+  }
+
+  .vw-intro-monogram {
+    width: clamp(
+      65px,
+      18vw,
+      105px
+    );
+
+    font-size: 38px;
+  }
+
+  .vw-intro-second {
+    font-size: clamp(
+      85px,
+      22vw,
+      150px
+    );
+  }
+
+  .vw-intro-count {
+    font-size: 9px;
+  }
+
+  .vw-landing {
+    padding:
+      75px 15px 25px;
+  }
+
+  .vw-landing-header {
+    gap: 8px;
+
+    margin-bottom: 15px;
+
+    font-size: 8px;
+  }
+
+  .vw-landing-header strong {
+    font-size: 9px;
+  }
+
+  .vw-landing-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+  }
+
+  .vw-preview-card .vw-project-details h3 {
+    font-size: 12px;
+  }
+
+  .vw-preview-card .vw-project-topline {
+    font-size: 7px;
+  }
+
+  .vw-preview-card .vw-project-number {
+    padding: 4px 6px;
+    font-size: 8px;
+  }
+
+  .vw-scroll-hint {
+    right: 20px;
+    bottom: 20px;
+
+    font-size: 9px;
+  }
+
+  .vw-showcase {
+    padding:
+      35px 20px 55px;
+  }
+
+  .vw-showcase-header {
+    align-items: flex-start;
+
+    margin-bottom: 25px;
+  }
+
+  .vw-showcase-header h2 {
+    font-size: 34px;
+  }
+
+  .vw-showcase-count {
+    font-size: 8px;
+  }
+
+  .vw-project-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 35px;
+  }
+
+  .vw-project-details h3 {
+    font-size: 22px;
+  }
+
+  .vw-project-details p {
+    font-size: 12px;
+  }
+
+  .vw-showcase-footer {
+    margin-top: 40px;
+
+    font-size: 8px;
+  }
+}
+
+/* ============================================
+   SMALL MOBILE
+============================================ */
+
+@media (max-width: 400px) {
+  .vw-intro-text {
+    font-size: 11vw;
+  }
+
+  .vw-intro-second {
+    font-size: 21vw;
+  }
+
+  .vw-intro-monogram {
+    width: 16vw;
+  }
+
+  .vw-landing {
+    padding-top: 70px;
+  }
+
+  .vw-landing-grid {
+    gap: 10px;
+  }
+
+  .vw-preview-card .vw-project-details h3 {
+    font-size: 11px;
+  }
+
+  .vw-showcase-header h2 {
+    font-size: 30px;
+  }
+
+  .vw-project-details h3 {
+    font-size: 20px;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .vw-scroll-story {
+    display: none;
+  }
+
+  .vw-showcase {
+    padding-top: 55px;
+  }
+
+  .vw-projects-section *,
+  .vw-projects-section *::before,
+  .vw-projects-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,114 @@
+/* ============================================
+   VARUN HOSAPET
+   LIGHT MODE ONLY
+
+   PREMIUM CURSOR SPOTLIGHT
+============================================ */
+
+/* Disable the OLD portfolio spotlight
+   in LIGHT MODE ONLY to avoid two glows. */
+
+:root[data-theme="light"]
+.portfolio-stage::after {
+  display: none;
+}
+
+/* ============================================
+   CURSOR SPOTLIGHT
+============================================ */
+
+.lm-cursor-spotlight {
+  --lm-spot-x: -1000px;
+  --lm-spot-y: -1000px;
+
+  position: fixed;
+  inset: 0;
+
+  z-index: 60;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      820px circle
+      at var(--lm-spot-x) var(--lm-spot-y),
+
+      rgba(67, 198, 215, 0.15) 11%,
+
+      rgba(9, 61, 120, 0.1) 21%,
+
+      rgba(135, 169, 149, 0.045) 35%,
+
+      transparent 75%
+    );
+
+  opacity: 0;
+
+  transition: opacity 0.4s ease;
+
+  will-change: opacity;
+}
+
+/* ============================================
+   ACTIVE SPOTLIGHT
+============================================ */
+
+.lm-cursor-spotlight.lm-spotlight-visible {
+  opacity: 1;
+}
+
+/* ============================================
+   NO INTERACTION BLOCKING
+============================================ */
+
+.lm-cursor-spotlight,
+.lm-cursor-spotlight::before,
+.lm-cursor-spotlight::after {
+  pointer-events: none;
+}
+
+/* ============================================
+   LIGHT MODE PROJECT CARD REFINEMENT
+
+   Keep existing 3D transforms untouched.
+============================================ */
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="light"]
+  .projects-list .project:hover {
+    border-color: rgba(100, 139, 32, 0.45);
+
+    box-shadow:
+      0 15px 35px rgba(43, 83, 58, 0.13);
+  }
+
+  :root[data-theme="light"]
+  .identity-tech:hover {
+    border-color: rgba(100, 139, 32, 0.55);
+  }
+
+  :root[data-theme="light"]
+  .side-navigation .nav-link:hover {
+    color: var(--accent);
+  }
+}
+
+/* ============================================
+   TOUCH DEVICES
+============================================ */
+
+@media (hover: none), (pointer: coarse) {
+  .lm-cursor-spotlight {
+    display: none;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-cursor-spotlight {
+    display: none;
+  }
+}

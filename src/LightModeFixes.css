@@ -1,0 +1,856 @@
+/* ============================================
+   VARUN HOSAPET
+   LIGHT MODE CORRECTIONS
+
+   DARK MODE: COMPLETELY UNTOUCHED
+============================================ */
+
+
+/* ============================================
+   LIGHT MODE DESIGN TOKENS
+============================================ */
+
+:root[data-theme="light"] {
+  --lm-background: #f1f5f9;
+  --lm-surface: #ffffff;
+
+  --lm-heading: #18b20;
+  --lm-body: #42584a;
+  --lm-muted: #63776a;
+
+  --lm-green: #648b20;
+  --lm-lime: #8fca28;
+
+  --lm-bronze: #b87939;
+
+  --lm-border: rgba(40, 75, 52, 0.16);
+}
+
+
+/* ============================================
+   01 — TECHNOLOGIES SECTION
+
+   Fix invisible technology names.
+============================================ */
+
+
+/* SECTION */
+
+:root[data-theme="light"]
+.identity-section {
+  background: #e1e9dd;
+  color: #203328;
+}
+
+
+/* BACKGROUND ATMOSPHERE */
+
+:root[data-theme="light"]
+.identity-section::before {
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(119, 166, 85, 0.09),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 75% 80%,
+      rgba(83, 133, 105, 0.08),
+      transparent 48%
+    );
+}
+
+
+/* SECTION LABEL */
+
+:root[data-theme="light"]
+.identity-section-label {
+  color: #55715d;
+}
+
+:root[data-theme="light"]
+.identity-section-label i {
+  background: rgba(48, 84, 57, 0.22);
+}
+
+
+/* HEADING */
+
+:root[data-theme="light"]
+.identity-heading h2 {
+  color: #182b20;
+}
+
+:root[data-theme="light"]
+.identity-heading h2 em {
+  color: #82bd22;
+}
+
+:root[data-theme="light"]
+.identity-heading .eyebrow {
+  color: #648b20;
+}
+
+
+/* ============================================
+   TECHNOLOGY CARDS
+============================================ */
+
+:root[data-theme="light"]
+.identity-tech {
+  background: rgba(255, 255, 255, 0.94);
+
+  color: #203328;
+
+  border:
+    1px solid rgba(75, 111, 69, 0.2);
+
+  box-shadow:
+    0 9px 24px rgba(39, 67, 46, 0.12),
+    0 2px 6px rgba(39, 67, 46, 0.05);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+
+/* IMPORTANT: FIX INVISIBLE NAMES */
+
+:root[data-theme="light"]
+.identity-tech .identity-tech-name {
+  color: #203328 !important;
+
+  opacity: 1;
+
+  font-weight: 700;
+
+  text-shadow: none;
+}
+
+
+/* ICON BACKGROUND */
+
+:root[data-theme="light"]
+.identity-tech-icon {
+  background: #e5eee0;
+}
+
+
+/* ICONS */
+
+:root[data-theme="light"]
+.identity-tech-icon img {
+  opacity: 1;
+  filter: none;
+}
+
+
+/* FALLBACK ICON TEXT */
+
+:root[data-theme="light"]
+.identity-tech-icon span {
+  color: #203328;
+}
+
+
+/* ARROW */
+
+:root[data-theme="light"]
+.identity-tech-arrow {
+  color: #648b20;
+}
+
+
+/* TECHNOLOGY HOVER */
+
+:root[data-theme="light"]
+.identity-tech:hover,
+
+:root[data-theme="light"]
+.identity-tech:focus-visible {
+  background: #ffffff;
+
+  border-color: #83b944;
+
+  box-shadow:
+    0 0 0 1px rgba(131, 185, 68, 0.15),
+    0 15px 35px rgba(40, 79, 48, 0.17);
+
+  outline-color: #648b20;
+}
+
+
+/* ============================================
+   IDENTITY SIGNATURE
+============================================ */
+
+:root[data-theme="light"]
+.identity-signature {
+  border-top-color:
+    rgba(45, 82, 55, 0.2);
+}
+
+:root[data-theme="light"]
+.identity-signature strong {
+  color: #182b20;
+}
+
+:root[data-theme="light"]
+.identity-signature span,
+
+:root[data-theme="light"]
+.identity-signature p {
+  color: #526d59;
+}
+
+:root[data-theme="light"]
+.identity-signature p i {
+  background: #82bd22;
+
+  box-shadow:
+    0 0 10px rgba(130, 189, 34, 0.35);
+}
+
+
+/* PORTRAIT LOADER */
+
+:root[data-theme="light"]
+.portrait-loader {
+  color: #203328;
+}
+
+:root[data-theme="light"]
+.portrait-loader-caption {
+  color: #526d59;
+}
+
+:root[data-theme="light"]
+.portrait-error {
+  background: #ffffff;
+
+  border-color: #c7d5c4;
+}
+
+:root[data-theme="light"]
+.portrait-error strong {
+  color: #648b20;
+}
+
+
+/* ============================================
+   02 — EDUCATION SECTION
+
+   Improve background contrast.
+   Improve card layout.
+   Preserve video.
+============================================ */
+
+
+/* EDUCATION BACKGROUND */
+
+:root[data-theme="light"]
+.education-section {
+  background: #182536;
+
+  color: #f8fafc;
+}
+
+
+/* PRESERVE BACKGROUND VIDEO */
+
+:root[data-theme="light"]
+.education-video {
+  opacity: 1;
+
+  filter:
+    saturate(0.9)
+    contrast(1.08);
+}
+
+
+/* DARKEN THE VIDEO INSTEAD OF WASHING IT OUT */
+
+:root[data-theme="light"]
+.education-overlay {
+  background:
+    linear-gradient(
+      to bottom,
+
+      rgba(10, 20, 33, 0.78) 0%,
+
+      rgba(10, 20, 33, 0.65) 32%,
+
+      rgba(10, 20, 33, 0.42) 65%,
+
+      rgba(10, 20, 33, 0.3) 100%
+    );
+}
+
+
+/* ============================================
+   EDUCATION HEADING
+============================================ */
+
+:root[data-theme="light"]
+.education-heading h2 {
+  color: #ffffff;
+}
+
+:root[data-theme="light"]
+.education-heading h2 em {
+  color: #f0a24c;
+}
+
+:root[data-theme="light"]
+.education-heading > span {
+  color: #f2ba82;
+}
+
+:root[data-theme="light"]
+.education-heading p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+
+/* ============================================
+   EDUCATION LAYOUT
+============================================ */
+
+:root[data-theme="light"]
+.education-content {
+  grid-template-rows:
+    minmax(190px, auto)
+    minmax(245px, auto);
+
+  column-gap: 18px;
+  row-gap: 18px;
+
+  min-height: 650px;
+
+  padding:
+    34px
+    clamp(18px, 3vw, 44px)
+    70px;
+}
+
+
+/* ============================================
+   EDUCATION GLASS CARDS
+============================================ */
+
+:root[data-theme="light"]
+.education-glass-card {
+  height: auto;
+
+  min-height: 205px;
+
+  padding: 20px 22px;
+
+  background: rgba(255, 255, 255, 0.93);
+
+  border:
+    1px solid rgba(255, 255, 255, 0.68);
+
+  border-radius: 16px;
+
+  color: #203328;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 18px 45px rgba(3, 13, 26, 0.3),
+    inset 0 1px rgba(255, 255, 255, 0.8);
+}
+
+
+/* CARD POSITIONING */
+
+:root[data-theme="light"]
+.education-card-01 {
+  margin-top: 35px;
+}
+
+:root[data-theme="light"]
+.education-card-02 {
+  margin-top: -5px;
+}
+
+:root[data-theme="light"]
+.education-card-03 {
+  margin-top: 35px;
+}
+
+
+/* ============================================
+   EDUCATION TEXT
+============================================ */
+
+/* TOP LABELS */
+
+:root[data-theme="light"]
+.education-card-top {
+  color: #a66c38;
+
+  font-size: 10px;
+}
+
+
+/* YEARS */
+
+:root[data-theme="light"]
+.education-year {
+  color: #526d59;
+
+  font-size: 11px;
+}
+
+
+/* COURSE TITLES */
+
+:root[data-theme="light"]
+.education-card-body h3 {
+  color: #182b20;
+
+  font-size: clamp(18px, 1.55vw, 23px);
+
+  line-height: 1.2;
+}
+
+
+/* INSTITUTION */
+
+:root[data-theme="light"]
+.education-institution {
+  color: #405b49;
+
+  font-size: 11px;
+}
+
+
+/* DESCRIPTION */
+
+:root[data-theme="light"]
+.education-description {
+  color: #52675a;
+
+  font-size: 11px;
+
+  line-height: 1.65;
+}
+
+
+/* CARD BODY SPACING */
+
+:root[data-theme="light"]
+.education-card-body {
+  padding: 18px 0 10px;
+}
+
+
+/* ============================================
+   EDUCATION HOVER
+============================================ */
+
+:root[data-theme="light"]
+.education-glass-card:hover {
+  transform: translateY(-5px);
+
+  background: rgba(255, 255, 255, 0.98);
+
+  border-color:
+    rgba(240, 162, 76, 0.7);
+
+  box-shadow:
+    0 24px 55px rgba(3, 13, 26, 0.35);
+}
+
+
+/* ============================================
+   EDUCATION TABLET
+============================================ */
+
+@container (max-width: 760px) {
+  :root[data-theme="light"]
+  .education-content {
+    display: block;
+
+    min-height: 0;
+
+    padding: 45px 20px 90px;
+  }
+
+  :root[data-theme="light"]
+  .education-heading {
+    margin-bottom: 32px;
+  }
+
+  :root[data-theme="light"]
+  .education-glass-card {
+    min-height: 230px;
+
+    margin: 0;
+  }
+}
+
+
+/* ============================================
+   EDUCATION MOBILE
+============================================ */
+
+@container (max-width: 520px) {
+  :root[data-theme="light"]
+  .education-content {
+    padding: 35px 15px 70px;
+  }
+
+  :root[data-theme="light"]
+  .education-glass-card {
+    min-height: 185px;
+
+    padding: 18px;
+
+    margin: 0;
+  }
+
+  :root[data-theme="light"]
+  .education-card-body h3 {
+    font-size: 19px;
+  }
+}
+
+
+/* ============================================
+   03 — FOOTER
+
+   Convert dark footer to light theme.
+
+   Preserve:
+   - Editor image
+   - CTA animation
+   - Social links
+   - Contact form
+   - Bottom artwork
+============================================ */
+
+
+/* ============================================
+   FOOTER BASE
+============================================ */
+
+:root[data-theme="light"]
+.vf {
+  --vf-text: #182b20;
+  --vf-muted: #52675a;
+  --vf-word: #dce7d5;
+  --vf-amber: #b87939;
+
+  background:
+    radial-gradient(
+      ellipse 65% 40% at 78% 16%,
+      rgba(184, 121, 57, 0.075),
+      transparent 80%
+    ),
+    #f1f5f0;
+
+  color: #182b20;
+}
+
+
+/* ============================================
+   CTA SECTION
+============================================ */
+
+:root[data-theme="light"]
+.vf-cta {
+  background: transparent;
+}
+
+
+/* CTA PILL */
+
+:root[data-theme="light"]
+.vf-pill {
+  background: #fff5e9;
+
+  color: #925621;
+
+  border-color:
+    rgba(184, 121, 57, 0.32);
+
+  box-shadow:
+    0 4px 14px rgba(90, 64, 30, 0.06);
+}
+
+
+/* CTA HEADLINE */
+
+:root[data-theme="light"]
+.vf h2 {
+  color: #182b20;
+}
+
+
+/* CTA DESCRIPTION */
+
+:root[data-theme="light"]
+.vf-description {
+  color: #52675a;
+}
+
+
+/* ============================================
+   CTA BUTTON
+
+   Match light mode.
+============================================ */
+
+:root[data-theme="light"]
+.vf-button {
+  color: #ffffff !important;
+
+  background:
+    linear-gradient(
+      125deg,
+      #9a602c,
+      #b87939 55%,
+      #d29a59
+    );
+
+  border-color: #a36e39;
+
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.35),
+    0 10px 25px rgba(184, 121, 57, 0.18);
+}
+
+:root[data-theme="light"]
+.vf-button svg {
+  stroke: #ffffff;
+}
+
+
+/* ============================================
+   EDITOR IMAGE
+
+   Preserve original image.
+   Match fade to light background.
+============================================ */
+
+:root[data-theme="light"]
+.vf-editor {
+  filter:
+    drop-shadow(
+      0 10px 35px rgba(80, 65, 50, 0.1)
+    );
+}
+
+:root[data-theme="light"]
+.vf-editor::after {
+  background:
+    linear-gradient(
+      transparent,
+      #f1f5f0 94%
+    );
+}
+
+
+/* ============================================
+   FOOTER NAVIGATION AREA
+============================================ */
+
+:root[data-theme="light"]
+.vf-footer {
+  background: #f1f5f0;
+
+  border-top:
+    1px solid rgba(43, 73, 52, 0.16);
+}
+
+
+/* FOOTER BRAND */
+
+:root[data-theme="light"]
+.vf-brand-name {
+  color: #182b20;
+}
+
+:root[data-theme="light"]
+.vf-brand-name svg {
+  stroke: #b87939;
+}
+
+:root[data-theme="light"]
+.vf-brand p {
+  color: #52675a;
+}
+
+
+/* COLUMN TITLES */
+
+:root[data-theme="light"]
+.vf h3 {
+  color: #203328;
+}
+
+
+/* FOOTER LINKS */
+
+:root[data-theme="light"]
+.vf-column a {
+  color: #52675a;
+}
+
+:root[data-theme="light"]
+.vf-column a:hover {
+  color: #648b20;
+}
+
+
+/* ============================================
+   SOCIAL ICONS
+============================================ */
+
+:root[data-theme="light"]
+.vf-socials a {
+  color: #a66c38;
+
+  background: rgba(255, 255, 255, 0.75);
+
+  border-color:
+    rgba(184, 121, 57, 0.28);
+}
+
+:root[data-theme="light"]
+.vf-socials a:hover {
+  background: #fff5e9;
+
+  border-color: #b87939;
+}
+
+
+/* ============================================
+   EMAIL FORM
+============================================ */
+
+:root[data-theme="light"]
+.vf-email-form {
+  background: #ffffff;
+
+  border-color:
+    rgba(43, 73, 52, 0.23);
+
+  box-shadow:
+    0 4px 15px rgba(30, 58, 40, 0.06);
+}
+
+:root[data-theme="light"]
+.vf-email-form:focus-within {
+  border-color: #b87939;
+}
+
+
+/* INPUT */
+
+:root[data-theme="light"]
+.vf-email-form input {
+  background: transparent;
+
+  color: #203328;
+}
+
+:root[data-theme="light"]
+.vf-email-form input::placeholder {
+  color: #7a8d80;
+}
+
+
+/* SUBMIT BUTTON */
+
+:root[data-theme="light"]
+.vf-email-form button {
+  background:
+    linear-gradient(
+      145deg,
+      #f0c18b,
+      #c58a49
+    );
+
+  border-color: #bf8749;
+
+  color: #39210d;
+}
+
+
+/* FOOTER NOTE */
+
+:root[data-theme="light"]
+.vf-note {
+  color: #63776a;
+}
+
+:root[data-theme="light"]
+.vf-feedback {
+  color: #a66c38;
+}
+
+
+/* ============================================
+   FOOTER BOTTOM
+============================================ */
+
+:root[data-theme="light"]
+.vf-bottom {
+  background: #f1f5f0;
+}
+
+
+/* COPYRIGHT */
+
+:root[data-theme="light"]
+.vf-copyright {
+  color: #52675a;
+}
+
+:root[data-theme="light"]
+.vf-copyright span {
+  color: #b87939;
+}
+
+
+/* LARGE VARUN WORDMARK */
+
+:root[data-theme="light"]
+.vf-wordmark {
+  color: #dce7d5;
+}
+
+
+/* BOTTOM FADE */
+
+:root[data-theme="light"]
+.vf-bottom::after {
+  background:
+    linear-gradient(
+      transparent,
+      rgba(241, 245, 240, 0.4)
+    );
+}
+
+
+/* MARBLE HAND ARTWORK */
+
+:root[data-theme="light"]
+.vf-hand {
+  filter:
+    drop-shadow(
+      0 0 20px rgba(120, 90, 55, 0.09)
+    );
+}
+
+
+/* ============================================
+   END
+
+   NO DARK MODE SELECTORS MODIFIED.
+============================================ */
