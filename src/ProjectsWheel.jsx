@@ -1,3 +1,4 @@
+
 import React, {
     useEffect,
     useMemo,
@@ -5,10 +6,11 @@ import React, {
     useState,
 } from "react";
 
+import varunImage from "./images/varun.png";
 import "./ProjectsWheel.css";
 
 /* ============================================
-   ORIGINAL PROJECT DATA
+   PROJECT DATA
 ============================================ */
 
 const PROJECTS = [
@@ -109,7 +111,7 @@ const PROJECTS = [
 ];
 
 /* ============================================
-   SETTINGS
+   ANIMATION SETTINGS
 ============================================ */
 
 const HELIX = {
@@ -123,16 +125,13 @@ const HELIX = {
 const PHASE = {
     introSplit: [0.07, 0.32],
     introFade: [0.19, 0.38],
-
     ribbon: [0.04, 0.73],
     ribbonFade: [0.62, 0.78],
-
     landing: [0.67, 0.88],
-    gridHold: [0.88, 1],
 };
 
 /* ============================================
-   MATH
+   MATH HELPERS
 ============================================ */
 
 const clamp = (n, min = 0, max = 1) =>
@@ -159,9 +158,6 @@ const px = (n) => `${n.toFixed(2)}px`;
 
 /* ============================================
    PROJECT COVER IMAGE GENERATOR
-
-   Uses original project artwork.
-   No random stock images.
 ============================================ */
 
 function escapeXML(value) {
@@ -310,8 +306,7 @@ function Letters({ text, delay = 0 }) {
             key={`${letter}-${index}`}
             className="vw-letter"
             style={{
-                animationDelay: `${delay + index * 0.045
-                    }s`,
+                animationDelay: `${delay + index * 0.045}s`,
             }}
         >
             {letter === " " ? "\u00A0" : letter}
@@ -320,7 +315,7 @@ function Letters({ text, delay = 0 }) {
 }
 
 /* ============================================
-   NAME INTRO
+   NAME INTRO WITH CUSTOM LOGO
 ============================================ */
 
 function NameIntro({
@@ -335,6 +330,9 @@ function NameIntro({
             className="vw-intro"
         >
             <div className="vw-intro-inner">
+
+                {/* FIRST LINE */}
+
                 <div
                     ref={firstRef}
                     className="vw-intro-first"
@@ -346,13 +344,18 @@ function NameIntro({
                         />
                     </div>
 
-                    <div
-                        className="vw-intro-monogram"
-                        aria-hidden="true"
-                    >
-                        V.
+                    {/* YOUR IMAGE LOGO */}
+
+                    <div className="vw-intro-monogram">
+                        <img
+                            src={varunImage}
+                            alt="Varun Hosapet"
+                            draggable="false"
+                        />
                     </div>
                 </div>
+
+                {/* SECOND LINE */}
 
                 <div
                     ref={secondRef}
@@ -364,12 +367,15 @@ function NameIntro({
                     />
                 </div>
 
+                {/* COUNTER */}
+
                 <div
                     ref={countRef}
                     className="vw-intro-count"
                 >
                     ( 12 PROJECT FRAMES )
                 </div>
+
             </div>
         </div>
     );
@@ -614,7 +620,6 @@ export default function ProjectsWheel() {
         let resizeFrame = 0;
 
         let previewColumns = 3;
-
         let landingOffsets = [];
 
         const geometry = {
@@ -724,16 +729,15 @@ export default function ProjectsWheel() {
                     )} 0px`;
 
                 element.style.transform = `
-          rotateY(${angle * 180 / Math.PI
-                    }deg)
+          rotateY(${angle * 180 / Math.PI}deg)
 
           translate3d(
             ${px(-sw / 2 - 1)},
             ${px(
-                        y -
-                        geometry.cardHeight / 2 +
-                        dy / 2
-                    )},
+                    y -
+                    geometry.cardHeight / 2 +
+                    dy / 2
+                )},
             ${px(geometry.radius)}
           )
 
@@ -749,16 +753,10 @@ export default function ProjectsWheel() {
         `;
             });
 
-            /* ====================================
-               LANDING GRID LAYOUT
-      
-               Only measured on resize.
-            ==================================== */
+            /* LANDING GRID GEOMETRY */
 
             previewColumns =
-                width < 650
-                    ? 2
-                    : 3;
+                width < 650 ? 2 : 3;
 
             landingOffsets = landingCards.map(
                 (card, index) => {
@@ -798,7 +796,7 @@ export default function ProjectsWheel() {
         }
 
         /* ========================================
-           PER-FRAME RENDER
+           FRAME RENDER
         ======================================== */
 
         function render(progress) {
@@ -813,9 +811,7 @@ export default function ProjectsWheel() {
 
             if (!width || !height) return;
 
-            /* ====================================
-               NAME INTRO ANIMATION
-            ==================================== */
+            /* NAME INTRO */
 
             const split = ease(
                 segment(
@@ -865,9 +861,7 @@ export default function ProjectsWheel() {
                     String(1 - split);
             }
 
-            /* ====================================
-               HELIX ROTATION
-            ==================================== */
+            /* HELIX ROTATION */
 
             const ribbonT = segment(
                 progress,
@@ -917,9 +911,7 @@ export default function ProjectsWheel() {
       `;
 
             screw.style.transform = `
-        rotateY(${phi * 180 / Math.PI
-                }deg)
-
+        rotateY(${phi * 180 / Math.PI}deg)
         translateY(${px(screwY)})
       `;
 
@@ -939,14 +931,7 @@ export default function ProjectsWheel() {
                     ? "hidden"
                     : "visible";
 
-            /* ====================================
-               SIX PROJECTS LANDING
-      
-               Staggered arrival:
-               each card flies into the grid.
-      
-               Animates transform and opacity only.
-            ==================================== */
+            /* LANDING ANIMATION */
 
             const landingStart =
                 PHASE.landing[0];
@@ -957,7 +942,8 @@ export default function ProjectsWheel() {
             let allLanded = true;
 
             landingCards.forEach((card, index) => {
-                const delay = index * 0.018;
+                const delay =
+                    index * 0.018;
 
                 const start =
                     landingStart + delay;
@@ -973,7 +959,8 @@ export default function ProjectsWheel() {
                     )
                 );
 
-                const remaining = 1 - t;
+                const remaining =
+                    1 - t;
 
                 if (t < 1) {
                     allLanded = false;
@@ -1014,9 +1001,7 @@ export default function ProjectsWheel() {
 
                 card.style.filter =
                     remaining > 0.01
-                        ? `blur(${(remaining * 5).toFixed(
-                            2
-                        )}px)`
+                        ? `blur(${(remaining * 5).toFixed(2)}px)`
                         : "none";
             });
 
@@ -1025,23 +1010,20 @@ export default function ProjectsWheel() {
                     ? "hidden"
                     : "visible";
 
-            landing.style.opacity =
-                String(
-                    ease(
-                        segment(
-                            progress,
-                            landingStart,
-                            landingStart + 0.035
-                        )
+            landing.style.opacity = String(
+                ease(
+                    segment(
+                        progress,
+                        landingStart,
+                        landingStart + 0.035
                     )
-                );
+                )
+            );
 
             landing.dataset.landed =
                 allLanded ? "true" : "false";
 
-            /* ====================================
-               SCROLL HINT
-            ==================================== */
+            /* SCROLL HINT */
 
             if (hint) {
                 hint.style.opacity = String(
@@ -1104,7 +1086,8 @@ export default function ProjectsWheel() {
                 1 - Math.exp(-delta / 100);
 
             current +=
-                (target - current) * smoothing;
+                (target - current) *
+                smoothing;
 
             if (
                 Math.abs(target - current) <
@@ -1143,7 +1126,8 @@ export default function ProjectsWheel() {
         const observer =
             new IntersectionObserver(
                 ([entry]) => {
-                    visible = entry.isIntersecting;
+                    visible =
+                        entry.isIntersecting;
 
                     if (visible) {
                         previousTime = 0;
@@ -1166,12 +1150,14 @@ export default function ProjectsWheel() {
         observer.observe(root);
 
         /* ========================================
-           BATCHED RESIZE
+           RESIZE HANDLING
         ======================================== */
 
         const onResize = () => {
             if (resizeFrame) {
-                cancelAnimationFrame(resizeFrame);
+                cancelAnimationFrame(
+                    resizeFrame
+                );
             }
 
             resizeFrame =
@@ -1200,9 +1186,7 @@ export default function ProjectsWheel() {
             { passive: true }
         );
 
-        /* ========================================
-           INITIALIZE
-        ======================================== */
+        /* INITIALIZE */
 
         layout();
 
@@ -1223,9 +1207,7 @@ export default function ProjectsWheel() {
 
         render(current);
 
-        /* ========================================
-           CLEANUP
-        ======================================== */
+        /* CLEANUP */
 
         return () => {
             destroyed = true;
@@ -1242,7 +1224,6 @@ export default function ProjectsWheel() {
             resizeFrame = 0;
 
             observer.disconnect();
-
             resizeObserver.disconnect();
 
             window.removeEventListener(
@@ -1276,13 +1257,12 @@ export default function ProjectsWheel() {
                         ref={stageRef}
                         className="vw-stage"
                     >
+
                         {/* SECTION BAR */}
 
                         <div className="vw-section-bar">
                             <span>VARUN HOSAPET</span>
-
-                            <span> PROJECTS </span>
-
+                            <span>PROJECTS</span>
                             <span>PORTFOLIO / 2026</span>
                         </div>
 
@@ -1326,9 +1306,7 @@ export default function ProjectsWheel() {
                                                         className="vw-ribbon-slice"
                                                         style={{
                                                             backgroundImage:
-                                                                `url(${JSON.stringify(
-                                                                    entry.image
-                                                                )})`,
+                                                                `url("${entry.image}")`,
                                                         }}
                                                     />
                                                 )
@@ -1339,7 +1317,7 @@ export default function ProjectsWheel() {
                             </div>
                         </div>
 
-                        {/* SIX CARDS LANDING */}
+                        {/* SIX CARD LANDING */}
 
                         <div
                             ref={landingRef}
@@ -1347,13 +1325,17 @@ export default function ProjectsWheel() {
                             aria-hidden="true"
                         >
                             <div className="vw-landing-header">
-                                <span>03 / PROJECT INDEX</span>
+                                <span>
+                                    03 / PROJECT INDEX
+                                </span>
 
                                 <strong>
                                     SELECTED PROJECTS
                                 </strong>
 
-                                <span>06 PROJECTS</span>
+                                <span>
+                                    06 PROJECTS
+                                </span>
                             </div>
 
                             <div className="vw-landing-grid">
@@ -1426,9 +1408,13 @@ export default function ProjectsWheel() {
                 </div>
 
                 <div className="vw-showcase-footer">
-                    <span>END OF SELECTED WORK</span>
+                    <span>
+                        END OF SELECTED WORK
+                    </span>
 
-                    <span>VARUN HOSAPET</span>
+                    <span>
+                        VARUN HOSAPET
+                    </span>
                 </div>
             </div>
         </section>

@@ -1,52 +1,56 @@
 @import url("https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
 
 /* ============================================
-   PROJECT SECTION THEME
+   VARUN HOSAPET
+   PROJECTS WHEEL
+   COMPLETE REFINED STYLESHEET
+============================================ */
 
-   Brittany Chiang-inspired background:
-   #0f172a
-
-   COLOR CHANGE IS SCOPED TO PROJECTS.
+/* ============================================
+   PROJECT THEME
 ============================================ */
 
 .vw-projects-section {
   --vw-bg: #0f172a;
-
   --vw-text: #e2e8f0;
-
   --vw-muted: #94a3b8;
-
-  --vw-accent: var(--accent, #a3ea35);
-
+  --vw-accent: var(--accent, #a3e635);
   --vw-surface: #1e293b;
-
   --vw-raised: #243247;
-
   --vw-line: rgba(226, 232, 240, 0.12);
 
   position: relative;
-
-  width: 100%;
-
-  background: var(--vw-bg);
-
-  color: var(--vw-text);
-
   isolation: isolate;
 
-  font-family:
-    "Manrope",
-    Arial,
-    sans-serif;
+  width: 100%;
+  min-width: 0;
 
-  border-bottom:
-    1px solid var(--vw-line);
+  background: var(--vw-bg);
+  color: var(--vw-text);
+
+  font-family: "Manrope", Arial, sans-serif;
+
+  border-bottom: 1px solid var(--vw-line);
 }
 
 .vw-projects-section *,
 .vw-projects-section *::before,
 .vw-projects-section *::after {
   box-sizing: border-box;
+}
+
+/* ============================================
+   LIGHT THEME
+============================================ */
+
+:root[data-theme="light"] .vw-projects-section {
+  --vw-bg: #dfe7d9;
+  --vw-text: #1c2b1e;
+  --vw-muted: #526653;
+  --vw-accent: #648b20;
+  --vw-surface: #edf1e9;
+  --vw-raised: #d2dbcc;
+  --vw-line: rgba(28, 43, 30, 0.14);
 }
 
 /* ============================================
@@ -57,8 +61,7 @@
   position: relative;
 
   width: 100%;
-
-  height: 285svh;
+  height: 180svh;
 }
 
 .vw-stage {
@@ -90,9 +93,7 @@
   z-index: 30;
 
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
 
   gap: 16px;
@@ -101,8 +102,9 @@
     clamp(18px, 2.2vw, 30px)
     clamp(20px, 3vw, 45px);
 
-  font-size: 11px;
+  color: var(--vw-text);
 
+  font-size: 11px;
   font-weight: 800;
 
   letter-spacing: 0.025em;
@@ -113,10 +115,7 @@
 .vw-section-bar span:nth-child(2) {
   color: var(--vw-accent);
 
-  font-family:
-    "JetBrains Mono",
-    monospace;
-
+  font-family: "JetBrains Mono", monospace;
   font-size: 10px;
 }
 
@@ -125,7 +124,7 @@
 }
 
 /* ============================================
-   INTRODUCTION
+   INTRO CONTAINER
 ============================================ */
 
 .vw-intro {
@@ -136,10 +135,11 @@
   z-index: 12;
 
   display: flex;
-
   align-items: center;
-
   justify-content: center;
+
+  opacity: 1;
+  visibility: visible;
 
   pointer-events: none;
 
@@ -152,120 +152,117 @@
   display: flex;
   flex-direction: column;
 
-  width: min(92%, 1300px);
+  width: min(94%, 1300px);
+
+  margin: 0 auto;
 
   transform: translateY(-2%);
 }
 
 /* ============================================
    FIRST LINE
+   HEY, I'M + IMAGE
 ============================================ */
 
 .vw-intro-first {
   display: flex;
-
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
 
-  gap: 15px;
+  gap: clamp(8px, 1.2vw, 18px);
 
   width: 100%;
+
+  white-space: nowrap;
 
   will-change: transform;
 }
 
 .vw-intro-text {
   display: flex;
-
   align-items: center;
+
+  flex-shrink: 0;
 
   white-space: nowrap;
 
   color: var(--vw-text);
 
-  font-family:
-    "Anton",
-    Impact,
-    sans-serif;
+  font-family: "Anton", Impact, sans-serif;
 
-  font-size: clamp(
-    68px,
-    13vw,
-    205px
-  );
-
+  font-size: clamp(60px, 11vw, 175px);
   font-weight: 400;
 
   line-height: 0.98;
 }
 
 /* ============================================
-   VARUN MONOGRAM
+   CUSTOM INTRO IMAGE
 ============================================ */
 
 .vw-intro-monogram {
+  position: relative;
+
+  display: block;
+
   flex-shrink: 0;
 
-  display: grid;
-
-  place-items: center;
-
-  width: clamp(
-    85px,
-    12vw,
-    180px
-  );
+  width: clamp(65px, 10vw, 150px);
 
   aspect-ratio: 4 / 5;
 
-  background: var(--vw-accent);
+  padding: 0;
+  margin: 0;
 
-  color: var(--vw-bg);
+  overflow: hidden;
 
-  font-family:
-    "Anton",
-    Impact,
-    sans-serif;
+  border: none;
+  border-radius: 25px;
 
-  font-size: clamp(
-    45px,
-    7vw,
-    100px
-  );
+  background: transparent !important;
 
-  font-weight: 400;
+  box-shadow: none;
+}
 
-  line-height: 1;
+.vw-intro-monogram img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  padding: 0;
+  margin: 0;
+
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
 }
 
 /* ============================================
-   SECOND LINE: VARUN
+   SECOND LINE
+   VARUN
 ============================================ */
 
 .vw-intro-second {
   display: flex;
-
   align-items: center;
-
   justify-content: flex-end;
 
   width: 100%;
+
+  margin-top: -0.02em;
 
   white-space: nowrap;
 
   color: var(--vw-text);
 
-  font-family:
-    "Anton",
-    Impact,
-    sans-serif;
+  font-family: "Anton", Impact, sans-serif;
 
-  font-size: clamp(
-    100px,
-    19vw,
-    290px
-  );
-
+  font-size: clamp(90px, 18vw, 275px);
   font-weight: 400;
 
   line-height: 0.95;
@@ -276,15 +273,14 @@
 }
 
 /* ============================================
-   LETTER INTRO
+   ANIMATED LETTERS
 ============================================ */
 
 .vw-letter {
   display: inline-block;
 
   animation:
-    vw-letter-rise
-    0.75s
+    vw-letter-rise 0.75s
     cubic-bezier(0.2, 0.75, 0.2, 1)
     both;
 }
@@ -292,9 +288,7 @@
 @keyframes vw-letter-rise {
   from {
     transform: translateY(65%);
-
     opacity: 0;
-
     filter: blur(10px);
   }
 
@@ -304,9 +298,7 @@
 
   to {
     transform: translateY(0);
-
     opacity: 1;
-
     filter: blur(0);
   }
 }
@@ -322,12 +314,9 @@
 
   color: var(--vw-accent);
 
-  font-family:
-    "JetBrains Mono",
-    monospace;
+  font-family: "JetBrains Mono", monospace;
 
   font-size: 11px;
-
   font-weight: 700;
 
   letter-spacing: 0.04em;
@@ -375,9 +364,7 @@
 }
 
 .vw-ribbon-group {
-  will-change:
-    transform,
-    opacity;
+  will-change: transform, opacity;
 }
 
 .vw-ribbon-screw {
@@ -398,7 +385,7 @@
 }
 
 /* ============================================
-   SIX PROJECTS LANDING STAGE
+   SIX PROJECTS LANDING
 ============================================ */
 
 .vw-landing {
@@ -419,7 +406,6 @@
   pointer-events: none;
 
   visibility: hidden;
-
   opacity: 0;
 }
 
@@ -429,9 +415,7 @@
 
 .vw-landing-header {
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
 
   gap: 15px;
@@ -439,18 +423,13 @@
   flex-shrink: 0;
 
   margin-bottom: 22px;
-
   padding-bottom: 13px;
 
-  border-bottom:
-    1px solid var(--vw-line);
+  border-bottom: 1px solid var(--vw-line);
 
-  font-family:
-    "JetBrains Mono",
-    monospace;
+  font-family: "JetBrains Mono", monospace;
 
   font-size: 10px;
-
   font-weight: 600;
 
   letter-spacing: 0.08em;
@@ -462,7 +441,6 @@
 
 .vw-landing-header strong {
   color: var(--vw-text);
-
   font-size: 12px;
 }
 
@@ -476,28 +454,18 @@
   grid-template-columns:
     repeat(3, minmax(0, 1fr));
 
-  gap:
-    clamp(16px, 2vw, 28px);
+  gap: clamp(16px, 2vw, 28px);
 
   align-content: start;
 
   flex: 1;
 
   min-height: 0;
-
   width: 100%;
 }
 
 /* ============================================
-   LANDING CARDS
-
-   JavaScript controls:
-   - Translation
-   - Perspective
-   - Rotation
-   - Scale
-   - Blur
-   - Opacity
+   PREVIEW CARDS
 ============================================ */
 
 .vw-preview-card {
@@ -507,9 +475,7 @@
 
   opacity: 0;
 
-  will-change:
-    transform,
-    opacity;
+  will-change: transform, opacity;
 }
 
 .vw-preview-card .vw-project-image {
@@ -522,16 +488,11 @@
 
 .vw-preview-card .vw-project-topline {
   margin-bottom: 6px;
-
   font-size: 8px;
 }
 
 .vw-preview-card .vw-project-details h3 {
-  font-size: clamp(
-    13px,
-    1.4vw,
-    19px
-  );
+  font-size: clamp(13px, 1.4vw, 19px);
 }
 
 /* ============================================
@@ -541,30 +502,21 @@
 .vw-scroll-hint {
   position: absolute;
 
-  right: clamp(
-    20px,
-    3vw,
-    45px
-  );
-
+  right: clamp(20px, 3vw, 45px);
   bottom: 25px;
 
   z-index: 20;
 
   display: flex;
-
   align-items: center;
 
   gap: 13px;
 
   color: var(--vw-muted);
 
-  font-family:
-    "JetBrains Mono",
-    monospace;
+  font-family: "JetBrains Mono", monospace;
 
   font-size: 10px;
-
   font-weight: 600;
 
   letter-spacing: 0.1em;
@@ -574,15 +526,12 @@
 
 .vw-scroll-hint span {
   display: grid;
-
   place-items: center;
 
   width: 35px;
   height: 35px;
 
-  border:
-    1px solid var(--vw-line);
-
+  border: 1px solid var(--vw-line);
   border-radius: 50%;
 
   color: var(--vw-accent);
@@ -591,17 +540,13 @@
 }
 
 /* ============================================
-   FULL PROJECT SHOWCASE
-
-   NORMAL DOCUMENT FLOW.
-   NO NESTED SCROLLING.
+   COMPLETE PROJECT SHOWCASE
 ============================================ */
 
 .vw-showcase {
   position: relative;
 
   width: 100%;
-
   height: auto;
 
   padding:
@@ -610,7 +555,6 @@
     65px;
 
   background: var(--vw-bg);
-
   color: var(--vw-text);
 
   overflow: visible;
@@ -622,9 +566,7 @@
 
 .vw-showcase-header {
   display: flex;
-
   align-items: flex-end;
-
   justify-content: space-between;
 
   gap: 20px;
@@ -632,11 +574,9 @@
   max-width: 1500px;
 
   margin: 0 auto 28px;
-
   padding-bottom: 22px;
 
-  border-bottom:
-    1px solid var(--vw-line);
+  border-bottom: 1px solid var(--vw-line);
 }
 
 .vw-eyebrow {
@@ -644,12 +584,9 @@
 
   color: var(--vw-accent);
 
-  font-family:
-    "JetBrains Mono",
-    monospace;
+  font-family: "JetBrains Mono", monospace;
 
   font-size: 10px;
-
   font-weight: 600;
 
   letter-spacing: 0.12em;
@@ -658,22 +595,15 @@
 .vw-showcase-header h2 {
   margin: 11px 0 0;
 
-  font-size: clamp(
-    32px,
-    4.5vw,
-    62px
-  );
-
+  font-size: clamp(32px, 4.5vw, 62px);
   font-weight: 800;
 
   line-height: 1.08;
-
   letter-spacing: -0.065em;
 }
 
 .vw-showcase-header h2 em {
   color: var(--vw-accent);
-
   font-style: normal;
 }
 
@@ -683,7 +613,6 @@
   color: var(--vw-muted);
 
   font-size: 12px;
-
   line-height: 1.65;
 }
 
@@ -692,12 +621,9 @@
 
   color: var(--vw-muted);
 
-  font-family:
-    "JetBrains Mono",
-    monospace;
+  font-family: "JetBrains Mono", monospace;
 
   font-size: 10px;
-
   letter-spacing: 0.1em;
 }
 
@@ -716,7 +642,6 @@
     clamp(18px, 2vw, 30px);
 
   width: 100%;
-
   max-width: 1500px;
 
   margin: 0 auto;
@@ -739,21 +664,19 @@
   position: relative;
 
   width: 100%;
-
   aspect-ratio: 3 / 2;
 
   overflow: hidden;
 
   border-radius: 9px;
 
-  border:
-    1px solid var(--vw-line);
+  border: 1px solid var(--vw-line);
 
   background: var(--vw-raised);
 
   transition:
     transform 0.4s
-      cubic-bezier(0.22, 1, 0.36, 1),
+    cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.4s ease;
 }
 
@@ -767,7 +690,7 @@
 
   transition:
     transform 0.5s
-      cubic-bezier(0.22, 1, 0.36, 1);
+    cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .vw-project-grid
@@ -776,8 +699,7 @@
   transform: translateY(-5px);
 
   box-shadow:
-    0 20px 45px
-    rgba(0, 0, 0, 0.2);
+    0 20px 45px rgba(0, 0, 0, 0.2);
 }
 
 .vw-project-grid
@@ -798,15 +720,10 @@
 
   border-radius: 4px;
 
-  background:
-    rgba(0, 0, 0, 0.6);
-
+  background: rgba(0, 0, 0, 0.6);
   color: white;
 
-  font-family:
-    "JetBrains Mono",
-    monospace;
-
+  font-family: "JetBrains Mono", monospace;
   font-size: 10px;
 }
 
@@ -825,9 +742,7 @@
 
 .vw-project-topline {
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
 
   gap: 12px;
@@ -836,12 +751,9 @@
 
   color: var(--vw-accent);
 
-  font-family:
-    "JetBrains Mono",
-    monospace;
+  font-family: "JetBrains Mono", monospace;
 
   font-size: 9px;
-
   font-weight: 600;
 
   letter-spacing: 0.08em;
@@ -856,16 +768,10 @@
 
   color: var(--vw-text);
 
-  font-size: clamp(
-    18px,
-    1.5vw,
-    23px
-  );
-
+  font-size: clamp(18px, 1.5vw, 23px);
   font-weight: 800;
 
   line-height: 1.25;
-
   letter-spacing: -0.045em;
 }
 
@@ -875,17 +781,15 @@
   color: var(--vw-muted);
 
   font-size: 12px;
-
   line-height: 1.7;
 }
 
 /* ============================================
-   TECHNOLOGY TAGS
+   TECHNOLOGIES
 ============================================ */
 
 .vw-technologies {
   display: flex;
-
   flex-wrap: wrap;
 
   gap: 6px;
@@ -896,19 +800,13 @@
 .vw-technologies span {
   padding: 6px 9px;
 
-  border:
-    1px solid var(--vw-line);
-
+  border: 1px solid var(--vw-line);
   border-radius: 5px;
 
   background: var(--vw-surface);
-
   color: var(--vw-text);
 
-  font-family:
-    "JetBrains Mono",
-    monospace;
-
+  font-family: "JetBrains Mono", monospace;
   font-size: 9px;
 }
 
@@ -918,15 +816,12 @@
 
 .vw-project-links {
   display: flex;
-
   align-items: center;
-
   flex-wrap: wrap;
 
   gap: 16px;
 
   margin-top: auto;
-
   padding-top: 18px;
 }
 
@@ -935,17 +830,13 @@
 
   padding-bottom: 5px;
 
-  border-bottom:
-    1px solid var(--vw-accent);
+  border-bottom: 1px solid var(--vw-accent);
 
   color: var(--vw-accent);
 
-  font-family:
-    "JetBrains Mono",
-    monospace;
+  font-family: "JetBrains Mono", monospace;
 
   font-size: 10px;
-
   font-weight: 600;
 
   text-decoration: none;
@@ -957,19 +848,15 @@
 
 .vw-project-links a:hover {
   opacity: 0.7;
-
   transform: translateX(3px);
 }
 
 .vw-project-links > span {
   color: var(--vw-muted);
 
-  font-family:
-    "JetBrains Mono",
-    monospace;
+  font-family: "JetBrains Mono", monospace;
 
   font-size: 10px;
-
   font-weight: 600;
 }
 
@@ -979,7 +866,6 @@
 
 .vw-showcase-footer {
   display: flex;
-
   justify-content: space-between;
 
   gap: 20px;
@@ -987,20 +873,15 @@
   max-width: 1500px;
 
   margin: 45px auto 0;
-
   padding-top: 17px;
 
-  border-top:
-    1px solid var(--vw-line);
+  border-top: 1px solid var(--vw-line);
 
   color: var(--vw-muted);
 
-  font-family:
-    "JetBrains Mono",
-    monospace;
+  font-family: "JetBrains Mono", monospace;
 
   font-size: 10px;
-
   letter-spacing: 0.08em;
 }
 
@@ -1015,19 +896,11 @@
   }
 
   .vw-intro-text {
-    font-size: clamp(
-      60px,
-      12vw,
-      125px
-    );
+    font-size: clamp(55px, 10vw, 125px);
   }
 
   .vw-intro-second {
-    font-size: clamp(
-      90px,
-      18vw,
-      190px
-    );
+    font-size: clamp(90px, 18vw, 190px);
   }
 
   .vw-section-bar span:nth-child(2) {
@@ -1041,7 +914,7 @@
 
 @media (max-width: 650px) {
   .vw-scroll-story {
-    height: 250svh;
+    height: 170svh;
   }
 
   .vw-stage {
@@ -1066,29 +939,15 @@
   }
 
   .vw-intro-text {
-    font-size: clamp(
-      48px,
-      11.5vw,
-      75px
-    );
+    font-size: clamp(38px, 10vw, 65px);
   }
 
   .vw-intro-monogram {
-    width: clamp(
-      65px,
-      18vw,
-      105px
-    );
-
-    font-size: 38px;
+    width: clamp(52px, 14vw, 85px);
   }
 
   .vw-intro-second {
-    font-size: clamp(
-      85px,
-      22vw,
-      150px
-    );
+    font-size: clamp(80px, 21vw, 145px);
   }
 
   .vw-intro-count {
@@ -1096,15 +955,12 @@
   }
 
   .vw-landing {
-    padding:
-      75px 15px 25px;
+    padding: 75px 15px 25px;
   }
 
   .vw-landing-header {
     gap: 8px;
-
     margin-bottom: 15px;
-
     font-size: 8px;
   }
 
@@ -1135,18 +991,15 @@
   .vw-scroll-hint {
     right: 20px;
     bottom: 20px;
-
     font-size: 9px;
   }
 
   .vw-showcase {
-    padding:
-      35px 20px 55px;
+    padding: 35px 20px 55px;
   }
 
   .vw-showcase-header {
     align-items: flex-start;
-
     margin-bottom: 25px;
   }
 
@@ -1175,7 +1028,6 @@
 
   .vw-showcase-footer {
     margin-top: 40px;
-
     font-size: 8px;
   }
 }
@@ -1186,15 +1038,15 @@
 
 @media (max-width: 400px) {
   .vw-intro-text {
-    font-size: 11vw;
+    font-size: 9.5vw;
   }
 
   .vw-intro-second {
-    font-size: 21vw;
+    font-size: 20vw;
   }
 
   .vw-intro-monogram {
-    width: 16vw;
+    width: 13vw;
   }
 
   .vw-landing {

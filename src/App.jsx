@@ -14,6 +14,7 @@ import PortfolioExperience from "./PortfolioExperience.jsx";
 import Intro from "./Intro";
 import LightModeSpotlight from "./LightModeSpotlight";
 
+
 import "./App.css";
 import "./PortfolioTheme.css";
 import "./PortfolioEffects.css";
@@ -119,11 +120,7 @@ function SocialLinks() {
    EXISTING SIDEBAR
 ============================================ */
 
-function Sidebar({
-  theme,
-  toggle,
-  active,
-}) {
+function Sidebar({ theme, toggle, active }) {
   return (
     <aside className="sidebar">
       <div className="sidebar-planet-background">
@@ -137,17 +134,15 @@ function Sidebar({
 
       <div className="sidebar-content">
         <div className="sidebar-top">
-          <a
-            href="#about"
-            className="brand"
-          >
+          <a href="#about" className="brand">
             <span className="brand-mark">
-              V.
+              <img
+                src="/v-arun.jpg"
+                alt="Varun Hosapet Logo"
+              />
             </span>
 
-            <span>
-              VARUN HOSAPET
-            </span>
+            <span>VARUN HOSAPET</span>
           </a>
 
           <div className="sidebar-intro">
@@ -179,33 +174,29 @@ function Sidebar({
               NAVIGATION
             </p>
 
-            {navigation.map(
-              ([num, label, id]) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  className={`nav-link ${active === id
-                    ? "active"
-                    : ""
-                    }`}
-                  aria-current={
-                    active === id
-                      ? "location"
-                      : undefined
-                  }
-                >
-                  <span className="nav-number">
-                    {num}
-                  </span>
+            {navigation.map(([num, label, id]) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className={`nav-link ${active === id ? "active" : ""
+                  }`}
+                aria-current={
+                  active === id
+                    ? "location"
+                    : undefined
+                }
+              >
+                <span className="nav-number">
+                  {num}
+                </span>
 
-                  <span>{label}</span>
+                <span>{label}</span>
 
-                  <span className="nav-arrow">
-                    ↗
-                  </span>
-                </a>
-              )
-            )}
+                <span className="nav-arrow">
+                  ↗
+                </span>
+              </a>
+            ))}
           </nav>
 
           <div className="sidebar-bottom">
@@ -222,21 +213,22 @@ function Sidebar({
   );
 }
 
+
 /* ============================================
    MOBILE HEADER
 ============================================ */
 
-function MobileHeader({
-  theme,
-  toggle,
-}) {
+function MobileHeader({ theme, toggle }) {
   return (
     <header className="mobile-header">
       <a
         href="#about"
         className="mobile-brand"
       >
-        V.
+        <img
+          src="/v-arun.jpg"
+          alt="Varun Hosapet Logo"
+        />
       </a>
 
       <span>
@@ -657,8 +649,8 @@ export default function App() {
 
       <div
         className={`portfolio portfolio-stage ${portfolioVisible
-            ? "portfolio-stage-active"
-            : ""
+          ? "portfolio-stage-active"
+          : ""
           }`}
       >
         {/* READING PROGRESS */}

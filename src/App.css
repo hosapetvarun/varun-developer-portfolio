@@ -391,6 +391,7 @@ section[id] {
   width: max-content;
   max-width: 100%;
 
+
   font-size: 11px;
   font-weight: 700;
 
@@ -2361,5 +2362,216 @@ section[id] {
   .portfolio-stage .mobile-header,
   .portfolio-stage .mobile-nav {
     transition: none !important;
+  }
+}
+/* ============================================
+   VARUN HOSAPET
+   CUSTOM IMAGE LOGO
+============================================ */
+
+
+/* ============================================
+   DESKTOP SIDEBAR LOGO
+============================================ */
+
+.brand-mark {
+  position: relative;
+
+  display: block;
+
+  width: 44px;
+  height: 44px;
+
+  min-width: 44px;
+  min-height: 44px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+  margin: 0;
+
+  overflow: hidden;
+
+  border-radius: 11px;
+
+  background: transparent !important;
+
+  border: none;
+
+  box-shadow: none;
+}
+
+
+/* ============================================
+   DESKTOP LOGO IMAGE
+============================================ */
+
+.brand-mark img {
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  min-width: 100%;
+  min-height: 100%;
+
+  max-width: none;
+  max-height: none;
+
+  padding: 0;
+  margin: 0;
+
+  object-fit: cover !important;
+  object-position: center;
+
+  border-radius: inherit;
+
+  background: transparent;
+}
+
+
+/* ============================================
+   BRAND ALIGNMENT
+============================================ */
+
+.brand {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  width: max-content;
+  max-width: 100%;
+
+  text-decoration: none;
+
+  color: var(--text);
+}
+
+
+/* ============================================
+   BRAND TEXT
+============================================ */
+
+.brand > span:last-child {
+  display: inline-block;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+
+  line-height: 1.4;
+
+  white-space: nowrap;
+
+  color: var(--text);
+}
+
+
+/* ============================================
+   MOBILE IMAGE LOGO
+============================================ */
+
+.mobile-brand {
+  position: relative;
+
+  display: block;
+
+  width: 37px;
+  height: 37px;
+
+  min-width: 37px;
+  min-height: 37px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+  margin: 0;
+
+  overflow: hidden;
+
+  border-radius: 10px;
+
+  background: transparent !important;
+
+  border: none;
+
+  box-shadow: none;
+}
+
+
+/* ============================================
+   MOBILE LOGO IMAGE
+============================================ */
+
+.mobile-brand img {
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  min-width: 100%;
+  min-height: 100%;
+
+  max-width: none;
+  max-height: none;
+
+  padding: 0;
+  margin: 0;
+
+  object-fit: cover !important;
+  object-position: center;
+
+  border-radius: inherit;
+
+  background: transparent;
+}
+
+
+/* ============================================
+   DARK THEME LOGO
+============================================ */
+
+:root[data-theme="dark"] .brand-mark,
+:root[data-theme="dark"] .mobile-brand {
+  background: transparent !important;
+}
+
+
+/* ============================================
+   LIGHT THEME LOGO
+============================================ */
+
+:root[data-theme="light"] .brand-mark,
+:root[data-theme="light"] .mobile-brand {
+  background: transparent !important;
+}
+
+
+/* ============================================
+   LOGO HOVER EFFECT
+============================================ */
+
+.brand-mark img,
+.mobile-brand img {
+  transition: transform 0.3s ease;
+}
+
+.brand:hover .brand-mark img,
+.mobile-brand:hover img {
+  transform: scale(1.06);
+}
+
+
+/* ============================================
+   ACCESSIBILITY
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark img,
+  .mobile-brand img {
+    transition: none;
   }
 }
