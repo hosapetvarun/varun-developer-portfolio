@@ -4,21 +4,21 @@ import {
   useState,
 } from "react";
 
-import InteractiveIdentity from "./InteractiveIdentity";
-import HeroOrbit from "./HeroOrbit";
-import SidebarPlanet from "./SidebarPlanet";
-import ProjectsWheel from "./ProjectsWheel";
-import Education from "./Education";
-import PortfolioFooter from "./PortfolioFooter";
-import PortfolioExperience from "./PortfolioExperience.jsx";
-import Intro from "./Intro";
-import LightModeSpotlight from "./LightModeSpotlight";
+import InteractiveIdentity from "../components/identity/InteractiveIdentity";
+import HeroOrbit from "../components/hero/HeroOrbit";
+import SidebarPlanet from "../components/sidebar/SidebarPlanet";
+import ProjectsWheel from "../components/projects/ProjectsWheel";
+import Education from "../components/education/Education";
+import PortfolioFooter from "../components/footer/PortfolioFooter";
+import PortfolioExperience from "../components/experience/PortfolioExperience.jsx";
+import Intro from "../components/hero/Intro";
+import LightModeSpotlight from "../components/identity/LightModeSpotlight";
 
 
 import "./App.css";
-import "./PortfolioTheme.css";
-import "./PortfolioEffects.css";
-import "./LightModeFixes.css";
+import "../styles/PortfolioTheme.css";
+import "../styles/PortfolioEffects.css";
+import "../styles/LightModeFixes.css";
 
 /* ============================================
    CONFIGURATION

@@ -184,7 +184,7 @@ function Portrait() {
         started = true;
         setPhase('loading');
 
-        import('./portraitEngine')
+        import('../../effects/portrait/portraitEngine.js')
           .then(({ startPortrait }) => {
             if (gone) return;
 

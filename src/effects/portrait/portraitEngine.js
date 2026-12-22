@@ -11,7 +11,7 @@ import {
   LIGHT_FRAG,
   DUST_VERT,
   DUST_FRAG
-} from './portraitShaders';
+} from './portraitShaders.js';
 
 const MODEL_URL =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261115_071021_742152ba-5554-4270-9dc5-286bcff36a1a.glb';

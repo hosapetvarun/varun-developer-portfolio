@@ -8,8 +8,8 @@ import React, {
 import "./Intro.css";
 import "./IntroSignature.css";
 
-import { SIGNATURE } from "./SignaturePaths.js";
-import varunImage from "./images/varun.png";
+import { SIGNATURE } from "../../utils/SignaturePaths.js";
+import varunImage from "../../assets/images/varun.png";
 
 /* ============================================
    CONFIGURATION

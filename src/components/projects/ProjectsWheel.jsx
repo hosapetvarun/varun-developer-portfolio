@@ -6,7 +6,7 @@ import React, {
     useState,
 } from "react";
 
-import varunImage from "./images/varun.png";
+import varunImage from "../../assets/images/varun.png";
 import "./ProjectsWheel.css";
 
 /* ============================================
