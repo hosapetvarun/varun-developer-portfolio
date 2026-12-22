@@ -137,7 +137,7 @@ function Sidebar({ theme, toggle, active }) {
           <a href="#about" className="brand">
             <span className="brand-mark">
               <img
-                src="/v-arun.jpg"
+                src="/inspo-logo2.jpg"
                 alt="Varun Hosapet Logo"
               />
             </span>
@@ -226,7 +226,7 @@ function MobileHeader({ theme, toggle }) {
         className="mobile-brand"
       >
         <img
-          src="/v-arun.jpg"
+          src="/inspo-logo1.jpg"
           alt="Varun Hosapet Logo"
         />
       </a>
